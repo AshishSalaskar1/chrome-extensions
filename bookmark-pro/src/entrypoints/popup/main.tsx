@@ -21,7 +21,7 @@ function Popup() {
   const openDashboard = () => send({ type: 'open-dashboard' }).then(() => window.close());
 
   return (
-    <div style={{ font: '14px system-ui', color: 'var(--fg, CanvasText)' }}>
+    <div className="bp-popup" style={{ font: '14px system-ui', color: 'var(--fg, CanvasText)' }}>
       {page === undefined ? null : page ? (
         <SavePicker page={page} onClose={() => window.close()} />
       ) : (
