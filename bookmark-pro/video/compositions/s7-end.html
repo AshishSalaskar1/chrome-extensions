@@ -1,0 +1,168 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "DM Sans";
+      src: url("assets/fonts/dm-sans-latin-wght-normal.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: transparent;
+      font-family: "DM Sans", sans-serif;
+      color: #1d1c1a;
+    }
+    .s7-full { position: absolute; inset: 0; }
+    .s7-band {
+      position: absolute;
+      top: 0;
+      height: 1080px;
+      width: 482px;
+    }
+    #s7-b0 { left: 0; background: #e8523a; }
+    #s7-b1 { left: 480px; background: #1b84d6; }
+    #s7-b2 { left: 960px; background: #3f9a14; }
+    #s7-b3 { left: 1440px; background: #7455dc; }
+    #s7-paper {
+      position: absolute;
+      inset: 0;
+      background: #f5f4f2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 26px;
+      opacity: 0;
+    }
+    .s7-lockup {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    #s7-icon {
+      width: 140px;
+      height: 140px;
+      border-radius: 32px;
+      box-shadow: 0 24px 56px rgba(43, 63, 184, 0.30);
+    }
+    #s7-brand {
+      font-family: "Outfit", sans-serif;
+      font-weight: 700;
+      font-size: 120px;
+      letter-spacing: -0.032em;
+      color: #1d1c1a;
+    }
+    #s7-claim {
+      font-size: 42px;
+      font-weight: 600;
+      color: #2b3fb8;
+    }
+    #s7-recap {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .s7-rpill {
+      font-size: 29px;
+      font-weight: 600;
+      padding: 8px 22px;
+      border-radius: 999px;
+      background: #eae7e1;
+      color: #4f4c46;
+    }
+    #s7-cta {
+      margin-top: 6px;
+      background: #ffffff;
+      border: 2px solid #d0cdc6;
+      border-bottom-width: 5px;
+      border-radius: 18px;
+      padding: 18px 36px;
+      font-size: 31px;
+      font-weight: 600;
+      color: #1d1c1a;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      box-shadow: 0 14px 34px -10px rgba(20, 18, 14, 0.12);
+    }
+    .s7-cta-key {
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 700;
+      color: #2b3fb8;
+      background: #e9ecfa;
+      padding: 6px 18px;
+      border-radius: 10px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s7-end" data-width="1920" data-height="1080">
+    <div id="s7-stage" class="clip s7-full" data-start="0" data-duration="4" data-track-index="1" data-beat="end-card">
+      <div id="s7-b0" class="s7-band"></div>
+      <div id="s7-b1" class="s7-band"></div>
+      <div id="s7-b2" class="s7-band"></div>
+      <div id="s7-b3" class="s7-band"></div>
+
+      <div id="s7-paper">
+        <div class="s7-lockup">
+          <img id="s7-icon" src="assets/icon.png" alt="Bookmark Pro" />
+          <div id="s7-brand">Bookmark Pro</div>
+        </div>
+        <div id="s7-claim">Stop hoarding links. Start finishing them</div>
+        <div id="s7-recap">
+          <span class="s7-rpill">Quick Save</span>
+          <span class="s7-rpill">Emoji Folders</span>
+          <span class="s7-rpill">Kanban Board</span>
+          <span class="s7-rpill">Reminders</span>
+          <span class="s7-rpill">Local AI</span>
+        </div>
+        <div id="s7-cta">
+          <span class="s7-cta-key">Ctrl + Shift + S</span>
+          <span>100% Local-First Chrome Extension</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    // Spine columns drop in over dark ground, then reveal warm stone end card held still for >3.0s
+    tl.fromTo("#s7-b0", { y: -1080 }, { y: 0, duration: 0.30, ease: "power4.out" }, 0);
+    tl.fromTo("#s7-b1", { y: 1080 }, { y: 0, duration: 0.30, ease: "power4.out" }, 0.04);
+    tl.fromTo("#s7-b2", { y: -1080 }, { y: 0, duration: 0.30, ease: "power4.out" }, 0.08);
+    tl.fromTo("#s7-b3", { y: 1080 }, { y: 0, duration: 0.30, ease: "power4.out" }, 0.12);
+
+    tl.fromTo("#s7-paper", { opacity: 0 }, { opacity: 1, duration: 0.20, ease: "power2.out" }, 0.26);
+    tl.fromTo(
+      "#s7-icon",
+      { scale: 0.5, rotation: -10, opacity: 0 },
+      { scale: 1, rotation: 0, opacity: 1, duration: 0.38, ease: "back.out(1.5)" },
+      0.30
+    );
+    tl.fromTo(
+      "#s7-brand",
+      { opacity: 0, filter: "blur(10px)", x: 20 },
+      { opacity: 1, filter: "blur(0px)", x: 0, duration: 0.28, ease: "power4.out" },
+      0.38
+    );
+    tl.fromTo(
+      "#s7-claim",
+      { opacity: 0, filter: "blur(6px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.24, ease: "power3.out" },
+      0.50
+    );
+    tl.fromTo("#s7-recap", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.24, ease: "power3.out" }, 0.60);
+    tl.fromTo(
+      "#s7-cta",
+      { opacity: 0, y: 16, scale: 0.96 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: "power4.out" },
+      0.70
+    );
+
+    window.__timelines["s7-end"] = tl;
+  </script>
+</template>

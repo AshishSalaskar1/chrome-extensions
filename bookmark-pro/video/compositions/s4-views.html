@@ -1,0 +1,573 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "DM Sans";
+      src: url("assets/fonts/dm-sans-latin-wght-normal.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #eae7e1;
+      font-family: "DM Sans", sans-serif;
+      color: #1d1c1a;
+    }
+    .s4-full { position: absolute; inset: 0; }
+
+    /* PHASE A: KINETIC HERO POSTER */
+    #s4-hero-inner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0 192px;
+      text-align: center;
+      gap: 32px;
+    }
+    .s4-pipe {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      background: #ffffff;
+      border: 2px solid #d5d2ca;
+      padding: 14px 30px;
+      border-radius: 999px;
+      box-shadow: 0 14px 34px rgba(20, 18, 14, 0.08);
+    }
+    .s4-ppill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 30px;
+      font-weight: 700;
+      padding: 8px 22px;
+      border-radius: 999px;
+    }
+    .s4-parr {
+      font-size: 32px;
+      font-weight: 700;
+      color: #57544e;
+    }
+    .s4-hero-h1 {
+      font-family: "Outfit", sans-serif;
+      font-weight: 700;
+      font-size: 100px;
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+      color: #1d1c1a;
+      max-width: 1440px;
+    }
+    .s4-hero-sub {
+      font-size: 40px;
+      font-weight: 500;
+      color: #4f4c46;
+      max-width: 1220px;
+    }
+    .s4-view-pills {
+      display: flex;
+      gap: 16px;
+    }
+    .s4-vpill {
+      font-size: 29px;
+      font-weight: 600;
+      padding: 10px 26px;
+      border-radius: 14px;
+      background: #f5f4f2;
+      border: 2px solid #d5d2ca;
+      color: #1d1c1a;
+    }
+
+    /* PHASE B: FOCUSED SPOTLIGHT UI DEMO */
+    #s4-demo-inner { background: #f5f4f2; }
+    #s4-topbar {
+      position: absolute;
+      left: 96px;
+      right: 96px;
+      top: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s4-step-wrap {
+      position: relative;
+      height: 58px;
+      min-width: 660px;
+    }
+    .s4-step-badge {
+      position: absolute;
+      left: 0;
+      top: 0;
+      background: #2b3fb8;
+      color: #ffffff;
+      font-size: 30px;
+      font-weight: 600;
+      padding: 10px 26px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 10px 24px rgba(43, 63, 184, 0.24);
+    }
+    .s4-seg {
+      display: flex;
+      background: #ecebe8;
+      border: 3px solid #2b3fb8;
+      border-radius: 18px;
+      padding: 6px;
+      gap: 6px;
+      box-shadow: 0 0 0 6px rgba(43, 63, 184, 0.14);
+    }
+    .s4-seg-btn {
+      padding: 10px 28px;
+      border-radius: 12px;
+      font-size: 30px;
+      font-weight: 600;
+      color: #57544e;
+    }
+    .s4-seg-btn.on {
+      background: #ffffff;
+      color: #2b3fb8;
+      box-shadow: 0 2px 8px rgba(20, 18, 14, 0.08);
+    }
+    #s4-stage-box {
+      position: absolute;
+      left: 96px;
+      right: 96px;
+      top: 150px;
+      bottom: 66px;
+    }
+    /* Grid View */
+    #s4-grid {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-content: start;
+    }
+    .s4-gcard {
+      position: relative;
+      background: #ffffff;
+      border: 2px solid #e1dfda;
+      border-radius: 20px;
+      padding: 28px 30px 28px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .s4-spine {
+      position: absolute;
+      left: 0;
+      top: 18px;
+      bottom: 18px;
+      width: 7px;
+      border-radius: 0 5px 5px 0;
+    }
+    .s4-ctitle { font-size: 32px; font-weight: 600; }
+    .s4-csub { font-size: 29px; color: #57544e; }
+    .s4-ctags { display: flex; gap: 12px; align-items: center; }
+    .s4-chip {
+      font-size: 29px;
+      padding: 4px 16px;
+      border-radius: 999px;
+      background: #ecebe8;
+      font-weight: 500;
+    }
+    /* Kanban Board View */
+    #s4-board {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 24px;
+      opacity: 0;
+    }
+    .s4-col {
+      background: #ecebe8;
+      border-radius: 22px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      border: 3px solid transparent;
+    }
+    .s4-col-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 32px;
+      font-weight: 700;
+      padding: 4px 8px;
+    }
+    .s4-sdot { width: 16px; height: 16px; border-radius: 50%; }
+    .s4-cnt {
+      margin-left: auto;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 29px;
+      color: #57544e;
+    }
+    .s4-bcard {
+      position: relative;
+      background: #ffffff;
+      border: 2px solid #e1dfda;
+      border-radius: 18px;
+      padding: 22px 24px 22px 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 6px 18px rgba(20, 18, 14, 0.06);
+    }
+    .s4-bcard.dim { opacity: 0.42; }
+    #s4-drag-card {
+      z-index: 20;
+      border: 3px solid #2b3fb8;
+    }
+    #s4-toast {
+      position: absolute;
+      right: 18px;
+      bottom: 18px;
+      background: #267309;
+      color: #ffffff;
+      padding: 14px 28px;
+      border-radius: 14px;
+      font-size: 29px;
+      font-weight: 700;
+      opacity: 0;
+      z-index: 30;
+    }
+    /* Gmail List View */
+    #s4-list {
+      position: absolute;
+      inset: 0;
+      background: #ffffff;
+      border: 2.5px solid #2b3fb8;
+      border-radius: 22px;
+      overflow: hidden;
+      opacity: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .s4-lrow {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      height: 168px;
+      padding: 0 34px 0 42px;
+      border-bottom: 2px solid #e1dfda;
+      font-size: 31px;
+    }
+    .s4-lrow:last-child { border-bottom: 0; }
+    .s4-cb {
+      width: 28px;
+      height: 28px;
+      border: 2.5px solid #8a8780;
+      border-radius: 7px;
+      flex-shrink: 0;
+    }
+    .s4-ltitle { font-weight: 600; color: #1d1c1a; }
+    .s4-lhost { color: #57544e; font-size: 29px; }
+    .s4-ldate {
+      margin-left: auto;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 29px;
+      color: #57544e;
+    }
+    #s4-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 62px;
+      height: 62px;
+      opacity: 0;
+      z-index: 40;
+      pointer-events: none;
+      filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.28));
+    }
+  </style>
+
+  <div id="root" data-composition-id="s4-views" data-width="1920" data-height="1080">
+    <!-- PHASE A: HERO TEXT EXPLANATION (0.0 -> 3.5s) -->
+    <div id="s4-hero" class="clip s4-full" data-start="0" data-duration="3.5" data-track-index="1" data-beat="views-hero">
+      <div id="s4-hero-inner">
+        <div id="s4-pipe" class="s4-pipe">
+          <span id="s4-p1" class="s4-ppill" style="background:#fdeae6;color:#c23822">● Inbox</span>
+          <span class="s4-parr">→</span>
+          <span id="s4-p2" class="s4-ppill" style="background:#e3f1fc;color:#1464a8">● To read</span>
+          <span class="s4-parr">→</span>
+          <span id="s4-p3" class="s4-ppill" style="background:#dcf5d3;color:#267309">● Done</span>
+        </div>
+
+        <div id="s4-hero-h1" class="s4-hero-h1">
+          A reading workflow, <span style="color:#2b3fb8">three instant views</span>
+        </div>
+
+        <div id="s4-hero-sub" class="s4-hero-sub">
+          Flip anytime between Grid, Kanban Board, and List
+        </div>
+
+        <div id="s4-vpills" class="s4-view-pills">
+          <span class="s4-vpill">⊞ Visual Grid</span>
+          <span class="s4-vpill" style="background:#e9ecfa;border-color:#2b3fb8;color:#2b3fb8">⫿ Kanban Board</span>
+          <span class="s4-vpill">☰ Gmail-style List</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE B: SPOTLIGHT UI DEMO (3.5 -> 10.0s) -->
+    <div id="s4-demo" class="clip s4-full" data-start="3.5" data-duration="6.5" data-track-index="1" data-beat="views-demo">
+      <div id="s4-demo-inner" class="s4-full">
+        <div id="s4-topbar">
+          <div class="s4-step-wrap">
+            <div id="s4-st1" class="s4-step-badge">1 · Visual Grid</div>
+            <div id="s4-st2" class="s4-step-badge" style="opacity:0">2 · Kanban Board — Inbox → Done</div>
+            <div id="s4-st3" class="s4-step-badge" style="opacity:0">3 · Gmail-style List</div>
+          </div>
+
+          <div class="s4-seg">
+            <span id="s4-btn-grid" class="s4-seg-btn on">⊞ Grid</span>
+            <span id="s4-btn-board" class="s4-seg-btn">⫿ Board</span>
+            <span id="s4-btn-list" class="s4-seg-btn">☰ List</span>
+          </div>
+        </div>
+
+        <div id="s4-stage-box">
+          <!-- 1. GRID -->
+          <div id="s4-grid">
+            <div class="s4-gcard">
+              <span class="s4-spine" style="background:#e8523a"></span>
+              <div class="s4-ctitle">Async Rust in Practice</div>
+              <div class="s4-csub">tokio.rs · 🦀 Rust</div>
+              <div class="s4-ctags">
+                <span class="s4-chip">● Inbox</span>
+                <span class="s4-chip" style="background:#e9ecfa;color:#2b3fb8">#rust</span>
+                <span class="s4-chip">#async</span>
+              </div>
+            </div>
+            <div class="s4-gcard">
+              <span class="s4-spine" style="background:#7455dc"></span>
+              <div class="s4-ctitle">Effective Tool-Use Agents</div>
+              <div class="s4-csub">anthropic.com · 🧠 AI</div>
+              <div class="s4-ctags">
+                <span class="s4-chip">● To read</span>
+                <span class="s4-chip" style="background:#e9ecfa;color:#2b3fb8">#agents</span>
+              </div>
+            </div>
+            <div class="s4-gcard">
+              <span class="s4-spine" style="background:#0c857f"></span>
+              <div class="s4-ctitle">PostgreSQL 17 Planner</div>
+              <div class="s4-csub">postgresql.org · 🚀 DevOps</div>
+              <div class="s4-ctags">
+                <span class="s4-chip">● To read</span>
+                <span class="s4-chip">#database</span>
+              </div>
+            </div>
+            <div class="s4-gcard">
+              <span class="s4-spine" style="background:#3f9a14"></span>
+              <div class="s4-ctitle">Linear Sync Engine</div>
+              <div class="s4-csub">linear.app · 🎨 Design</div>
+              <div class="s4-ctags">
+                <span class="s4-chip">● Done</span>
+                <span class="s4-chip">#architecture</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. BOARD -->
+          <div id="s4-board">
+            <div class="s4-col">
+              <div class="s4-col-head">
+                <span class="s4-sdot" style="background:#e8523a"></span>
+                <span>Inbox</span>
+                <span id="s4-c-in" class="s4-cnt">2</span>
+                <span id="s4-c-in2" class="s4-cnt" style="opacity:0;position:absolute;right:1214px">1</span>
+              </div>
+              <div id="s4-drag-card" class="s4-bcard" data-layout-allow-overlap>
+                <span class="s4-spine" style="background:#e8523a"></span>
+                <div class="s4-ctitle" data-layout-allow-overlap>Async Rust in Practice</div>
+                <div class="s4-csub" data-layout-allow-overlap>tokio.rs · 🦀 Rust</div>
+                <div class="s4-ctags">
+                  <span style="position:relative;display:inline-flex">
+                    <span id="s4-drag-st" class="s4-chip">● Inbox</span>
+                    <span id="s4-drag-st2" class="s4-chip" style="opacity:0;position:absolute;left:0;top:0;white-space:nowrap;background:#dcf5d3;color:#267309">● Done</span>
+                  </span>
+                  <span class="s4-chip" style="background:#e9ecfa;color:#2b3fb8">#rust</span>
+                </div>
+              </div>
+              <div class="s4-bcard dim">
+                <span class="s4-spine" style="background:#0c857f"></span>
+                <div class="s4-ctitle">Kamal Container Rollouts</div>
+                <div class="s4-csub">kamal-deploy.org · 🚀 DevOps</div>
+              </div>
+            </div>
+
+            <div class="s4-col">
+              <div class="s4-col-head">
+                <span class="s4-sdot" style="background:#1b84d6"></span>
+                <span>To read</span>
+                <span class="s4-cnt">3</span>
+              </div>
+              <div class="s4-bcard dim">
+                <span class="s4-spine" style="background:#7455dc"></span>
+                <div class="s4-ctitle">Building Effective Agents</div>
+                <div class="s4-csub">anthropic.com · 🧠 AI</div>
+                <div class="s4-ctags"><span class="s4-chip" style="color:#c93a3a">⏰ due 2h</span></div>
+              </div>
+              <div class="s4-bcard dim">
+                <span class="s4-spine" style="background:#0c857f"></span>
+                <div class="s4-ctitle">PostgreSQL 17 Planner</div>
+                <div class="s4-csub">postgresql.org · 🚀 DevOps</div>
+              </div>
+            </div>
+
+            <div id="s4-done-col" class="s4-col">
+              <div class="s4-col-head">
+                <span class="s4-sdot" style="background:#3f9a14"></span>
+                <span>Done</span>
+                <span id="s4-c-dn" class="s4-cnt">5</span>
+                <span id="s4-c-dn2" class="s4-cnt" style="opacity:0;position:absolute;right:30px;color:#267309">6</span>
+              </div>
+              <div id="s4-done-slot" style="height:0"></div>
+              <div id="s4-done-existing" class="s4-bcard dim">
+                <span class="s4-spine" style="background:#3f9a14"></span>
+                <div class="s4-ctitle">Linear's Sync Engine</div>
+                <div class="s4-csub">linear.app · 🎨 Design</div>
+                <div class="s4-ctags"><span class="s4-chip">● Done</span></div>
+              </div>
+            </div>
+
+            <div id="s4-toast" data-layout-allow-caption-zone>✓ Moved to Done</div>
+          </div>
+
+          <!-- 3. GMAIL-STYLE LIST -->
+          <div id="s4-list">
+            <div class="s4-lrow" style="background:#f4f6fe">
+              <span class="s4-spine" style="background:#e8523a"></span>
+              <span class="s4-cb" style="background:#2b3fb8;border-color:#2b3fb8"></span>
+              <span class="s4-chip" style="background:#dcf5d3;color:#267309">● Done</span>
+              <span class="s4-ltitle">Async Rust in Practice</span>
+              <span class="s4-lhost">tokio.rs · 🦀 Dev / Rust</span>
+              <span class="s4-chip" style="background:#e9ecfa;color:#2b3fb8">#rust</span>
+              <span class="s4-ldate">Today</span>
+            </div>
+            <div class="s4-lrow">
+              <span class="s4-spine" style="background:#7455dc"></span>
+              <span class="s4-cb"></span>
+              <span class="s4-chip" style="background:#e3f1fc;color:#1464a8">● To read</span>
+              <span class="s4-ltitle">Building Effective Agents</span>
+              <span class="s4-lhost">anthropic.com · 🧠 AI &amp; Agents</span>
+              <span class="s4-chip" style="color:#c93a3a">⏰ due</span>
+              <span class="s4-ldate">Dec 12</span>
+            </div>
+            <div class="s4-lrow">
+              <span class="s4-spine" style="background:#0c857f"></span>
+              <span class="s4-cb"></span>
+              <span class="s4-chip" style="background:#e3f1fc;color:#1464a8">● To read</span>
+              <span class="s4-ltitle">PostgreSQL 17 Query Planner</span>
+              <span class="s4-lhost">postgresql.org · 🚀 DevOps</span>
+              <span class="s4-chip">#database</span>
+              <span class="s4-ldate">Dec 10</span>
+            </div>
+            <div class="s4-lrow">
+              <span class="s4-spine" style="background:#3f9a14"></span>
+              <span class="s4-cb"></span>
+              <span class="s4-chip" style="background:#dcf5d3;color:#267309">● Done</span>
+              <span class="s4-ltitle">Linear's Sync Architecture</span>
+              <span class="s4-lhost">linear.app · 🎨 Design Systems</span>
+              <span class="s4-chip">#sync</span>
+              <span class="s4-ldate">Dec 08</span>
+            </div>
+          </div>
+        </div>
+
+        <svg id="s4-cursor" data-layout-ignore viewBox="0 0 28 28">
+          <path d="M4 3l20 9.5-8.5 2.6L12 24 4 3z" fill="#1d1c1a" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    // --- PHASE A: KINETIC HERO (0.0 -> 3.5s) ---
+    tl.fromTo("#s4-pipe", { y: -18, opacity: 0, scale: 0.94 }, { y: 0, opacity: 1, scale: 1, duration: 0.25, ease: "power4.out" }, 0);
+    tl.fromTo(["#s4-p1", "#s4-p2", "#s4-p3"], { scale: 0.88 }, { scale: 1, duration: 0.24, stagger: 0.12, ease: "back.out(1.6)" }, 0.14);
+    tl.fromTo(
+      "#s4-hero-h1",
+      { opacity: 0, filter: "blur(10px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.24, ease: "power4.out" },
+      0.10
+    );
+    tl.fromTo(
+      "#s4-hero-sub",
+      { opacity: 0, filter: "blur(8px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.24, ease: "power3.out" },
+      0.22
+    );
+    tl.fromTo("#s4-vpills", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 0.34);
+    tl.to("#s4-hero-inner", { opacity: 0, scale: 1.03, filter: "blur(8px)", duration: 0.18, ease: "power3.in" }, 3.30);
+
+    // --- PHASE B: SPOTLIGHT UI DEMO (3.5 -> 10.0s) ---
+    tl.fromTo(
+      "#s4-demo-inner",
+      { opacity: 0, scale: 0.97, filter: "blur(8px)" },
+      { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.24, ease: "power4.out" },
+      3.50
+    );
+
+    // Click Board button at 4.95s
+    tl.fromTo("#s4-cursor", { x: 1180, y: 420, opacity: 0 }, { x: 1575, y: 84, opacity: 1, duration: 0.46, ease: "power3.inOut" }, 4.42);
+    tl.to("#s4-cursor", { scale: 0.86, duration: 0.07, yoyo: true, repeat: 1 }, 4.92);
+
+    // Switch Grid -> Board at 5.00s (instant autoAlpha swap, zero blank frames)
+    tl.set(["#s4-board", "#s4-list"], { autoAlpha: 0 }, 0);
+    tl.set(["#s4-grid", "#s4-st1"], { autoAlpha: 0 }, 5.00);
+    tl.set("#s4-board", { autoAlpha: 1 }, 5.00);
+    tl.fromTo("#s4-st2", { opacity: 0, y: -8 }, { opacity: 1, y: 0, duration: 0.18, ease: "power3.out", immediateRender: false }, 5.00);
+    tl.set("#s4-btn-grid", { backgroundColor: "transparent", color: "#57544e", boxShadow: "none" }, 5.00);
+    tl.set("#s4-btn-board", { backgroundColor: "#ffffff", color: "#2b3fb8" }, 5.00);
+    tl.fromTo(
+      "#s4-board",
+      { scale: 0.985 },
+      { scale: 1, duration: 0.22, ease: "power4.out", immediateRender: false },
+      5.00
+    );
+
+    // Drag highlighted card from Inbox -> Done (5.35 -> 6.72s)
+    tl.to("#s4-cursor", { x: 360, y: 348, duration: 0.44, ease: "power3.inOut" }, 5.32);
+    tl.to("#s4-drag-card", { scale: 1.04, rotation: -1.8, boxShadow: "0 28px 60px rgba(20,18,14,0.24)", duration: 0.16, ease: "power2.out" }, 5.78);
+    tl.to("#s4-drag-card", { x: 1168, y: 4, duration: 0.78, ease: "power3.inOut" }, 5.92);
+    tl.to("#s4-done-existing", { y: 215, duration: 0.40, ease: "power3.out" }, 6.18);
+    tl.to("#s4-cursor", { x: 1528, y: 352, duration: 0.78, ease: "power3.inOut" }, 5.92);
+    tl.to("#s4-done-col", { borderColor: "#3f9a14", duration: 0.2 }, 6.32);
+
+    // Drop into Done at 6.72s
+    tl.to("#s4-drag-card", { scale: 1, rotation: 0, borderColor: "#3f9a14", boxShadow: "0 6px 18px rgba(20,18,14,0.08)", duration: 0.22, ease: "back.out(1.5)" }, 6.72);
+    tl.set(["#s4-c-in", "#s4-c-dn", "#s4-drag-st"], { opacity: 0 }, 6.74);
+    tl.fromTo(["#s4-c-in2", "#s4-c-dn2", "#s4-drag-st2"], { opacity: 0 }, { opacity: 1, duration: 0.18 }, 6.74);
+    tl.fromTo("#s4-toast", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.20, ease: "power3.out" }, 6.76);
+
+    // Click List button at 8.10s -> Gmail List holds 8.16 -> 10.0s (1.84s)
+    tl.to("#s4-cursor", { x: 1735, y: 84, duration: 0.46, ease: "power3.inOut" }, 7.58);
+    tl.to("#s4-cursor", { scale: 0.86, duration: 0.07, yoyo: true, repeat: 1 }, 8.08);
+
+    tl.set(["#s4-board", "#s4-st2"], { autoAlpha: 0 }, 8.16);
+    tl.set("#s4-list", { autoAlpha: 1 }, 8.16);
+    tl.fromTo("#s4-st3", { opacity: 0, y: -8 }, { opacity: 1, y: 0, duration: 0.18, ease: "power3.out", immediateRender: false }, 8.16);
+    tl.set("#s4-btn-board", { backgroundColor: "transparent", color: "#57544e" }, 8.16);
+    tl.set("#s4-btn-list", { backgroundColor: "#ffffff", color: "#2b3fb8" }, 8.16);
+    tl.fromTo(
+      "#s4-list",
+      { scaleY: 0.98 },
+      { scaleY: 1, duration: 0.22, ease: "power4.out", immediateRender: false },
+      8.16
+    );
+    tl.to("#s4-cursor", { opacity: 0, duration: 0.2 }, 8.42);
+
+    window.__timelines["s4-views"] = tl;
+  </script>
+</template>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>page-draw settings</title>
+<style>
+  body { margin: 0; padding: 16px 20px; background: #16181d; color: #e8eaed; font: 14px/1.5 system-ui, sans-serif; min-width: 320px; }
+  h1 { font-size: 15px; margin: 0 0 12px; }
+  label { display: flex; align-items: center; gap: 8px; padding: 6px 0; cursor: pointer; }
+  p { color: #aab0bb; font-size: 12.5px; margin: 12px 0 0; }
+  a { color: #8ab4ff; }
+  #saved { color: #7ee2a0; font-size: 12px; margin-left: 8px; opacity: 0; transition: opacity .2s; }
+  #saved.on { opacity: 1; }
+</style>
+</head>
+<body>
+  <h1>Toolbar placement <span id="saved">Saved</span></h1>
+  <div id="opts" role="radiogroup" aria-label="Toolbar placement"></div>
+  <p>Floating lets you drag the toolbar by its grip. The style panel can always be dragged by its header.</p>
+  <p><a href="#" id="sc">Change the open/close shortcut</a></p>
+  <script src="options.js"></script>
+</body>
+</html>

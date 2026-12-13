@@ -1,0 +1,389 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "DM Sans";
+      src: url("assets/fonts/dm-sans-latin-wght-normal.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #eae7e1;
+      font-family: "DM Sans", sans-serif;
+      color: #1d1c1a;
+    }
+    .s5-full { position: absolute; inset: 0; }
+
+    /* PHASE A: KINETIC HERO POSTER */
+    #s5-hero-inner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0 192px;
+      text-align: center;
+      gap: 32px;
+    }
+    .s5-hero-bar {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      background: #ffffff;
+      border: 2.5px solid #2b3fb8;
+      padding: 14px 30px;
+      border-radius: 22px;
+      box-shadow: 0 16px 38px rgba(43, 63, 184, 0.14);
+    }
+    .s5-bk-key {
+      background: #2b3fb8;
+      color: #ffffff;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 29px;
+      font-weight: 700;
+      padding: 6px 18px;
+      border-radius: 10px;
+    }
+    .s5-bk-query {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 31px;
+      font-weight: 600;
+      color: #1d1c1a;
+    }
+    .s5-hero-h1 {
+      font-family: "Outfit", sans-serif;
+      font-weight: 700;
+      font-size: 100px;
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+      color: #1d1c1a;
+      max-width: 1460px;
+    }
+    .s5-hero-sub {
+      font-size: 40px;
+      font-weight: 500;
+      color: #4f4c46;
+      max-width: 1240px;
+    }
+    .s5-hero-pills {
+      display: flex;
+      gap: 16px;
+    }
+    .s5-hpill {
+      font-size: 29px;
+      font-weight: 600;
+      padding: 10px 24px;
+      border-radius: 999px;
+      background: #f5f4f2;
+      border: 2px solid #d5d2ca;
+      color: #1d1c1a;
+    }
+
+    /* PHASE B: FOCUSED SPOTLIGHT UI DEMO */
+    #s5-topbar {
+      position: absolute;
+      left: 100px;
+      right: 100px;
+      top: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s5-step-wrap {
+      position: relative;
+      height: 58px;
+      min-width: 880px;
+    }
+    .s5-step-badge {
+      position: absolute;
+      left: 0;
+      top: 0;
+      background: #2b3fb8;
+      color: #ffffff;
+      font-size: 30px;
+      font-weight: 600;
+      padding: 10px 26px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 10px 24px rgba(43, 63, 184, 0.24);
+    }
+    .s5-theme-pill {
+      display: flex;
+      background: #ffffff;
+      border: 2px solid #d0cdc6;
+      border-radius: 16px;
+      padding: 6px;
+      gap: 6px;
+      font-size: 29px;
+      font-weight: 600;
+    }
+    .s5-tp-item {
+      padding: 8px 20px;
+      border-radius: 11px;
+      color: #57544e;
+    }
+    .s5-tp-item.on {
+      background: #ecebe8;
+      color: #1d1c1a;
+    }
+    #s5-omnibox {
+      position: absolute;
+      left: 100px;
+      right: 100px;
+      top: 148px;
+      background: #ffffff;
+      border: 3px solid #2b3fb8;
+      border-radius: 22px;
+      padding: 22px 30px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      box-shadow: 0 20px 48px -12px rgba(20, 18, 14, 0.14), 0 0 0 6px rgba(43, 63, 184, 0.14);
+    }
+    .s5-bk-badge {
+      background: #2b3fb8;
+      color: #ffffff;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 29px;
+      font-weight: 700;
+      padding: 7px 18px;
+      border-radius: 12px;
+      flex-shrink: 0;
+    }
+    .s5-omni-q {
+      font-size: 34px;
+      font-weight: 700;
+      color: #1d1c1a;
+    }
+    .s5-omni-hit {
+      margin-left: auto;
+      font-size: 29px;
+      font-weight: 600;
+      color: #2b3fb8;
+      background: #e9ecfa;
+      padding: 8px 22px;
+      border-radius: 12px;
+    }
+    #s5-rem-box {
+      position: absolute;
+      left: 100px;
+      right: 100px;
+      top: 290px;
+      background: #f5f4f2;
+      border: 3px solid #d8d5ce;
+      border-radius: 24px;
+      padding: 28px 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      opacity: 0.36;
+    }
+    .s5-rem-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s5-overdue-lbl {
+      font-size: 31px;
+      font-weight: 700;
+      color: #c93a3a;
+    }
+    .s5-undo-pill {
+      background: #ffffff;
+      border: 2px solid #d0cdc6;
+      border-radius: 999px;
+      padding: 8px 22px;
+      font-size: 29px;
+      font-weight: 600;
+      color: #1d1c1a;
+    }
+    .s5-rcard {
+      position: relative;
+      background: #ffffff;
+      border: 2px solid #e1dfda;
+      border-radius: 18px;
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+    .s5-rcard.dim { opacity: 0.48; }
+    .s5-rtitle { font-size: 32px; font-weight: 600; color: #1d1c1a; }
+    .s5-rsub { font-size: 29px; color: #57544e; margin-top: 4px; }
+    .s5-due-tag {
+      margin-left: auto;
+      font-size: 29px;
+      font-weight: 700;
+      color: #c93a3a;
+    }
+    .s5-snooze {
+      padding: 12px 22px;
+      border-radius: 13px;
+      background: #ecebe8;
+      color: #1d1c1a;
+      font-size: 29px;
+      font-weight: 600;
+    }
+    .s5-done-btn {
+      padding: 12px 26px;
+      border-radius: 13px;
+      background: #2b3fb8;
+      color: #ffffff;
+      font-size: 29px;
+      font-weight: 600;
+    }
+    #s5-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 62px;
+      height: 62px;
+      opacity: 0;
+      z-index: 30;
+      pointer-events: none;
+      filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.28));
+    }
+    #s5-dark-iris {
+      position: absolute;
+      inset: 0;
+      background: #141312;
+      z-index: 50;
+      clip-path: circle(0% at 91% 8%);
+    }
+  </style>
+
+  <div id="root" data-composition-id="s5-reminders" data-width="1920" data-height="1080">
+    <!-- PHASE A: HERO TEXT EXPLANATION (0.0 -> 3.5s) -->
+    <div id="s5-hero" class="clip s5-full" data-start="0" data-duration="3.5" data-track-index="1" data-beat="recall-hero">
+      <div id="s5-hero-inner">
+        <div id="s5-hbar" class="s5-hero-bar">
+          <span class="s5-bk-key">bk</span>
+          <span class="s5-bk-query">async rust  ↵</span>
+        </div>
+
+        <div id="s5-hero-h1" class="s5-hero-h1">
+          Find in milliseconds. <span style="color:#2b3fb8">Resurface on time</span>
+        </div>
+
+        <div id="s5-hero-sub" class="s5-hero-sub">
+          Search from Chrome's address bar and set reminders
+        </div>
+
+        <div id="s5-hpills" class="s5-hero-pills">
+          <span class="s5-hpill">Omnibox bk search</span>
+          <span class="s5-hpill" style="color:#c93a3a;border-color:#e5b4b4">⏰ Reading reminders</span>
+          <span class="s5-hpill">↺ 200-step Undo</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE B: SPOTLIGHT UI DEMO (3.5 -> 9.0s) -->
+    <div id="s5-demo" class="clip s5-full" data-start="3.5" data-duration="5.5" data-track-index="1" data-beat="recall-demo">
+      <div id="s5-demo-inner" class="s5-full">
+        <div id="s5-topbar">
+          <div class="s5-step-wrap">
+            <div id="s5-st1" class="s5-step-badge">1 · Type bk in Chrome's address bar</div>
+            <div id="s5-st2" class="s5-step-badge" style="opacity:0">2 · Resolve reminders · 200-step Undo</div>
+          </div>
+
+          <div class="s5-theme-pill">
+            <span class="s5-tp-item on">☀ Light</span>
+            <span id="s5-dark-btn" class="s5-tp-item">☾ Dark</span>
+          </div>
+        </div>
+
+        <div id="s5-omnibox">
+          <span class="s5-bk-badge">Omnibox · bk</span>
+          <span id="s5-omni-typed" class="s5-omni-q">async rust</span>
+          <span id="s5-omni-match" class="s5-omni-hit">↵ Open tokio.rs · 🦀 Dev / Rust</span>
+        </div>
+
+        <div id="s5-rem-box">
+          <div class="s5-rem-head">
+            <span class="s5-overdue-lbl">Reminders &amp; Today Resurface</span>
+            <span id="s5-undo-badge" class="s5-undo-pill">↺ 200-step Undo · Ctrl+Z</span>
+          </div>
+
+          <div id="s5-r1" class="s5-rcard">
+            <div>
+              <div class="s5-rtitle">Building Effective Tool-Use Agents</div>
+              <div class="s5-rsub">🧠 AI &amp; Agents · Today 2:00 PM</div>
+            </div>
+            <span id="s5-due1" class="s5-due-tag">Overdue by 3h</span>
+            <span id="s5-done1" class="s5-due-tag" style="opacity:0;position:absolute;right:395px;color:#267309">✓ Marked done</span>
+            <span class="s5-snooze">Snooze 3h</span>
+            <span id="s5-btn-done" class="s5-done-btn">✓ Done</span>
+          </div>
+
+          <div class="s5-rcard dim">
+            <div>
+              <div class="s5-rtitle">PostgreSQL 17 Query Planner Internals</div>
+              <div class="s5-rsub">🚀 DevOps · Tomorrow 9:00 AM</div>
+            </div>
+            <span class="s5-due-tag" style="color:#57544e">Upcoming</span>
+            <span class="s5-snooze">Snooze 3h</span>
+            <span class="s5-done-btn">✓ Done</span>
+          </div>
+        </div>
+
+        <svg id="s5-cursor" data-layout-ignore viewBox="0 0 28 28">
+          <path d="M4 3l20 9.5-8.5 2.6L12 24 4 3z" fill="#1d1c1a" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"/>
+        </svg>
+
+        <div id="s5-dark-iris"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    // --- PHASE A: KINETIC HERO (0.0 -> 3.5s) ---
+    tl.fromTo("#s5-hbar", { y: -18, opacity: 0, scale: 0.94 }, { y: 0, opacity: 1, scale: 1, duration: 0.25, ease: "power4.out" }, 0);
+    tl.fromTo("#s5-hero-h1", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.24, ease: "power4.out" }, 0.10);
+    tl.fromTo("#s5-hero-sub", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.24, ease: "power3.out" }, 0.22);
+    tl.fromTo("#s5-hpills", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 0.34);
+    tl.to("#s5-hero-inner", { opacity: 0, scale: 1.03, filter: "blur(8px)", duration: 0.18, ease: "power3.in" }, 3.30);
+
+    // --- PHASE B: SPOTLIGHT UI DEMO (3.5 -> 9.0s) ---
+    // Step 1: Spotlight on Chrome Omnibox (3.5 -> 5.6s)
+    tl.fromTo(
+      "#s5-demo-inner",
+      { opacity: 0, scale: 0.97, filter: "blur(8px)" },
+      { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.24, ease: "power4.out" },
+      3.50
+    );
+    tl.fromTo("#s5-omni-match", { scale: 0.92, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.24, ease: "back.out(1.4)" }, 3.82);
+
+    // Step 2: Shift spotlight from Omnibox -> Overdue Reminders & Undo at 5.60s
+    tl.set("#s5-st1", { opacity: 0 }, 5.60);
+    tl.fromTo("#s5-st2", { opacity: 0, y: -8 }, { opacity: 1, y: 0, duration: 0.18, ease: "power3.out" }, 5.60);
+    tl.to("#s5-omnibox", { opacity: 0.40, borderColor: "#d8d5ce", boxShadow: "none", duration: 0.22 }, 5.60);
+    tl.to("#s5-rem-box", { opacity: 1, borderColor: "#2b3fb8", boxShadow: "0 0 0 6px rgba(43,63,184,0.14)", duration: 0.24 }, 5.60);
+
+    // Cursor clicks "✓ Done" on overdue reminder at 6.82s
+    tl.fromTo("#s5-cursor", { x: 1120, y: 820, opacity: 0 }, { x: 1690, y: 465, opacity: 1, duration: 0.48, ease: "power3.inOut" }, 6.28);
+    tl.to("#s5-cursor", { scale: 0.86, duration: 0.07, yoyo: true, repeat: 1 }, 6.78);
+
+    tl.set("#s5-due1", { opacity: 0 }, 6.84);
+    tl.fromTo("#s5-done1", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(1.5)" }, 6.84);
+    tl.to("#s5-r1", { borderColor: "#3f9a14", backgroundColor: "#f4fbf1", duration: 0.24 }, 6.84);
+    tl.to("#s5-undo-badge", { borderColor: "#2b3fb8", backgroundColor: "#e9ecfa", color: "#2b3fb8", duration: 0.24 }, 6.94);
+
+    // Cursor moves to ☾ Dark toggle and clicks at 8.18s -> Iris flood into Dark Mode
+    tl.to("#s5-cursor", { x: 1742, y: 80, duration: 0.50, ease: "power3.inOut" }, 7.64);
+    tl.to("#s5-cursor", { scale: 0.86, duration: 0.07, yoyo: true, repeat: 1 }, 8.16);
+    tl.fromTo(
+      "#s5-dark-iris",
+      { clipPath: "circle(0% at 91% 8%)" },
+      { clipPath: "circle(150% at 91% 8%)", duration: 0.68, ease: "power3.inOut" },
+      8.24
+    );
+
+    window.__timelines["s5-reminders"] = tl;
+  </script>
+</template>

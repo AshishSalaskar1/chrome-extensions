@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "page-draw",
+  "version": "0.1.0",
+  "description": "Draw over the current webpage. Local, temporary, no accounts.",
+  "minimum_chrome_version": "127",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "options_ui": { "page": "options.html", "open_in_tab": false },
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_title": "Draw on this page (Alt+Shift+D)",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": { "default": "Alt+Shift+D" },
+      "description": "Toggle the annotation editor"
+    }
+  }
+}

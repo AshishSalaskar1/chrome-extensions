@@ -1,0 +1,317 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "DM Sans";
+      src: url("assets/fonts/dm-sans-latin-wght-normal.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #eae7e1;
+      font-family: "DM Sans", sans-serif;
+      color: #1d1c1a;
+    }
+    .s1-full {
+      position: absolute;
+      inset: 0;
+    }
+    #s1-menu-shell {
+      position: absolute;
+      left: 104px;
+      top: 76px;
+      width: 780px;
+      height: 1004px;
+      background: #f1f3f4;
+      border: 2px solid #c6cacf;
+      border-radius: 18px 18px 0 0;
+      box-shadow: 0 28px 70px rgba(20, 18, 14, 0.16);
+      overflow: hidden;
+    }
+    .s1-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 26px;
+      background: #dfe3e8;
+      border-bottom: 2px solid #c6cacf;
+      font-size: 30px;
+      font-weight: 600;
+      color: #3c4043;
+    }
+    .s1-badge {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 29px;
+      padding: 4px 14px;
+      border-radius: 10px;
+      background: #cdd2d8;
+      color: #3c4043;
+    }
+    .s1-rows {
+      display: flex;
+      flex-direction: column;
+    }
+    .s1-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 26px;
+      border-bottom: 1.5px solid #e1e4e8;
+      font-size: 30px;
+      color: #3c4043;
+      white-space: nowrap;
+    }
+    .s1-row.s1-stale { color: #5f6368; }
+    .s1-row.s1-active-grey { background: #dadce0; }
+    .s1-age {
+      margin-left: auto;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 29px;
+      color: #5f6368;
+    }
+    .s1-age-dead {
+      color: #c93a3a;
+      font-weight: 600;
+    }
+    .s1-dot-grey {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      background: #9aa0a6;
+      flex-shrink: 0;
+    }
+    #s1-copy {
+      position: absolute;
+      left: 950px;
+      top: 196px;
+      width: 850px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .s1-kicker {
+      align-self: flex-start;
+      background: #dedad2;
+      color: #4b4843;
+      font-size: 29px;
+      font-weight: 600;
+      padding: 8px 22px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .s1-h1 {
+      font-family: "Outfit", sans-serif;
+      font-weight: 700;
+      font-size: 104px;
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+      color: #1d1c1a;
+    }
+    #s1-line2 {
+      color: #d63d25;
+      opacity: 0;
+    }
+    #s1-sub {
+      margin-top: 18px;
+      font-size: 38px;
+      line-height: 1.32;
+      color: #524f49;
+      font-weight: 500;
+      max-width: 760px;
+      opacity: 0;
+    }
+    #s1-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 62px;
+      height: 62px;
+      opacity: 0;
+      pointer-events: none;
+      filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.28));
+    }
+    .s1-wipe-band {
+      position: absolute;
+      left: 0;
+      width: 1920px;
+      height: 272px;
+    }
+    #s1-band-0 { top: 0; background: #e8523a; }
+    #s1-band-1 { top: 270px; background: #1b84d6; }
+    #s1-band-2 { top: 540px; background: #3f9a14; }
+    #s1-band-3 { top: 810px; background: #7455dc; }
+    #s1-reveal {
+      position: absolute;
+      inset: 0;
+      background: #f5f4f2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 26px;
+    }
+    .s1-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .s1-brand-row img {
+      width: 124px;
+      height: 124px;
+      border-radius: 28px;
+      box-shadow: 0 20px 46px rgba(43, 63, 184, 0.28);
+    }
+    .s1-brand-name {
+      font-family: "Outfit", sans-serif;
+      font-weight: 700;
+      font-size: 118px;
+      letter-spacing: -0.035em;
+      color: #1d1c1a;
+    }
+    .s1-reveal-sub {
+      font-size: 42px;
+      font-weight: 600;
+      color: #2b3fb8;
+    }
+    .s1-reveal-desc {
+      font-size: 34px;
+      font-weight: 500;
+      color: #57544e;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s1-graveyard" data-width="1920" data-height="1080">
+    <div id="s1-stage" class="clip s1-full" data-start="0" data-duration="6" data-track-index="1" data-beat="hook">
+      <div id="s1-menu-shell" data-layout-allow-overflow>
+        <div class="s1-bar">
+          <span>Other Bookmarks ▸ Read Later</span>
+          <span class="s1-badge">312</span>
+        </div>
+        <div id="s1-rows-mover" class="s1-rows">
+          <div id="s1-new-row2" class="s1-row" style="opacity:0">
+            <span class="s1-dot-grey"></span>
+            <span>Async Rust — tokio.rs</span>
+            <span class="s1-age">now</span>
+          </div>
+          <div id="s1-new-row1" class="s1-row" style="opacity:0">
+            <span class="s1-dot-grey"></span>
+            <span>Untitled (3) — New Folder</span>
+            <span class="s1-age">1m</span>
+          </div>
+          <div class="s1-row s1-stale">
+            <span class="s1-dot-grey"></span>
+            <span>Misc ▸ Stuff to Check</span>
+            <span class="s1-age">▸ 84</span>
+          </div>
+          <div class="s1-row s1-stale">
+            <span class="s1-dot-grey"></span>
+            <span>React Hooks Guide — react.dev</span>
+            <span class="s1-age">8 mo</span>
+          </div>
+          <div class="s1-row s1-stale">
+            <span class="s1-dot-grey"></span>
+            <span>Postgres Indexing Notes</span>
+            <span class="s1-age">9 mo</span>
+          </div>
+          <div class="s1-row s1-stale s1-active-grey">
+            <span class="s1-dot-grey"></span>
+            <span>Postgres Indexing Notes (copy)</span>
+            <span class="s1-age">9 mo</span>
+          </div>
+          <div class="s1-row s1-stale">
+            <span class="s1-dot-grey"></span>
+            <span>Attention Is All You Need.pdf</span>
+            <span class="s1-age">11 mo</span>
+          </div>
+          <div class="s1-row s1-stale">
+            <span class="s1-dot-grey"></span>
+            <span>System Design Primer — github</span>
+            <span class="s1-age">1 yr</span>
+          </div>
+          <div class="s1-row s1-stale">
+            <span class="s1-dot-grey"></span>
+            <span>blog-draft-final-v2 — localhost</span>
+            <span class="s1-age s1-age-dead">dead</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="s1-copy">
+        <div id="s1-kicker" class="s1-kicker">Default Chrome Bookmarks</div>
+        <div id="s1-line1" class="s1-h1">312 saved links</div>
+        <div id="s1-line2" class="s1-h1">Zero finished</div>
+        <div id="s1-sub">Great articles vanish inside endless grey menus</div>
+      </div>
+
+      <svg id="s1-cursor" data-layout-ignore viewBox="0 0 28 28">
+        <path d="M4 3l20 9.5-8.5 2.6L12 24 4 3z" fill="#1d1c1a" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"/>
+      </svg>
+
+      <div id="s1-band-0" class="s1-wipe-band"></div>
+      <div id="s1-band-1" class="s1-wipe-band"></div>
+      <div id="s1-band-2" class="s1-wipe-band"></div>
+      <div id="s1-band-3" class="s1-wipe-band"></div>
+
+      <div id="s1-reveal">
+        <div id="s1-rev-lockup" class="s1-brand-row">
+          <img src="assets/icon.png" alt="Bookmark Pro" />
+          <span class="s1-brand-name">Bookmark Pro</span>
+        </div>
+        <div id="s1-rev-sub" class="s1-reveal-sub">Turn saved links into finished reading</div>
+        <div id="s1-rev-desc" class="s1-reveal-desc">Tags · Nested folders · Kanban status · Local AI</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    gsap.set(["#s1-band-0", "#s1-band-1", "#s1-band-2", "#s1-band-3", "#s1-reveal"], { x: 1940 });
+    gsap.set("#s1-rows-mover", { y: -150 });
+
+    tl.fromTo("#s1-kicker", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.2, ease: "power3.out" }, 0);
+    tl.fromTo(
+      "#s1-line1",
+      { opacity: 0.85, filter: "blur(4px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" },
+      0
+    );
+    tl.fromTo(
+      "#s1-line2",
+      { opacity: 0, filter: "blur(10px)", x: 24 },
+      { opacity: 1, filter: "blur(0px)", x: 0, duration: 0.24, ease: "power4.out" },
+      0.42
+    );
+    tl.fromTo(
+      "#s1-sub",
+      { opacity: 0, filter: "blur(8px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.24, ease: "power3.out" },
+      0.78
+    );
+
+    tl.fromTo("#s1-cursor", { x: 740, y: 780, opacity: 0 }, { x: 500, y: 420, opacity: 1, duration: 0.45, ease: "power3.out" }, 1.0);
+    tl.to("#s1-rows-mover", { y: -75, duration: 0.35, ease: "power3.out" }, 1.4);
+    tl.fromTo("#s1-new-row1", { opacity: 0 }, { opacity: 1, duration: 0.18 }, 1.4);
+    tl.to("#s1-cursor", { x: 450, y: 560, duration: 0.55, ease: "power2.inOut" }, 1.7);
+
+    tl.to("#s1-rows-mover", { y: 0, duration: 0.35, ease: "power3.out" }, 2.25);
+    tl.fromTo("#s1-new-row2", { opacity: 0 }, { opacity: 1, duration: 0.18 }, 2.25);
+
+    // 4-color spine wipe at 3.25s -> Brand Reveal holds 3.68s to 6.0s
+    tl.fromTo("#s1-band-0", { x: 1940 }, { x: 0, duration: 0.38, ease: "power4.inOut" }, 3.25);
+    tl.fromTo("#s1-band-1", { x: 1940 }, { x: 0, duration: 0.38, ease: "power4.inOut" }, 3.29);
+    tl.fromTo("#s1-band-2", { x: 1940 }, { x: 0, duration: 0.38, ease: "power4.inOut" }, 3.33);
+    tl.fromTo("#s1-band-3", { x: 1940 }, { x: 0, duration: 0.38, ease: "power4.inOut" }, 3.37);
+    tl.set(["#s1-menu-shell", "#s1-copy", "#s1-cursor"], { autoAlpha: 0 }, 3.68);
+
+    tl.fromTo("#s1-reveal", { x: 1940 }, { x: 0, duration: 0.40, ease: "expo.out" }, 3.46);
+    tl.fromTo("#s1-rev-lockup", { scale: 0.92, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.28, ease: "power4.out" }, 3.70);
+    tl.fromTo("#s1-rev-sub", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out" }, 3.76);
+    tl.fromTo("#s1-rev-desc", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power3.out" }, 3.82);
+
+    window.__timelines["s1-graveyard"] = tl;
+  </script>
+</template>

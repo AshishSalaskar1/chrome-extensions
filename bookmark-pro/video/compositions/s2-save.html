@@ -1,0 +1,563 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "DM Sans";
+      src: url("assets/fonts/dm-sans-latin-wght-normal.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #eae7e1;
+      font-family: "DM Sans", sans-serif;
+      color: #1d1c1a;
+    }
+    .s2-full { position: absolute; inset: 0; }
+
+    /* PHASE A: KINETIC HERO POSTER */
+    #s2-hero-inner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0 192px;
+      text-align: center;
+      gap: 32px;
+    }
+    .s2-motif {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      background: #f5f4f2;
+      border: 2px solid #d5d2ca;
+      padding: 14px 28px;
+      border-radius: 22px;
+      box-shadow: 0 14px 32px rgba(20, 18, 14, 0.08);
+    }
+    .s2-key {
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 700;
+      font-size: 31px;
+      padding: 8px 20px;
+      border-radius: 12px;
+      background: #ffffff;
+      color: #1d1c1a;
+      border: 2px solid #c8c5bd;
+      border-bottom-width: 6px;
+    }
+    .s2-motif-sep {
+      font-size: 30px;
+      font-weight: 600;
+      color: #57544e;
+      margin-left: 8px;
+    }
+    .s2-hero-h1 {
+      font-family: "Outfit", sans-serif;
+      font-weight: 700;
+      font-size: 102px;
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+      color: #1d1c1a;
+      max-width: 1460px;
+    }
+    .s2-hl-wrap {
+      position: relative;
+      display: inline-block;
+      padding: 0 14px;
+      isolation: isolate;
+    }
+    #s2-hl-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 6px;
+      height: 28px;
+      background: #d2dafc;
+      border-radius: 8px;
+      z-index: -1;
+      transform-origin: left center;
+    }
+    .s2-hero-sub {
+      font-size: 40px;
+      font-weight: 500;
+      line-height: 1.35;
+      color: #4f4c46;
+      max-width: 1240px;
+    }
+    .s2-hero-pills {
+      display: flex;
+      gap: 16px;
+      margin-top: 6px;
+    }
+    .s2-hpill {
+      font-size: 29px;
+      font-weight: 600;
+      padding: 10px 24px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 2px solid #d5d2ca;
+      color: #1d1c1a;
+    }
+
+    /* PHASE B: FOCUSED SPOTLIGHT UI DEMO */
+    #s2-topbar {
+      position: absolute;
+      left: 140px;
+      right: 140px;
+      top: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s2-title {
+      font-family: "Outfit", sans-serif;
+      font-weight: 700;
+      font-size: 48px;
+      letter-spacing: -0.025em;
+      color: #1d1c1a;
+    }
+    .s2-step-wrap {
+      position: relative;
+      height: 58px;
+      min-width: 580px;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .s2-step-badge {
+      position: absolute;
+      right: 0;
+      top: 0;
+      background: #2b3fb8;
+      color: #ffffff;
+      font-size: 30px;
+      font-weight: 600;
+      padding: 10px 26px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 10px 24px rgba(43, 63, 184, 0.25);
+    }
+    #s2-picker {
+      position: absolute;
+      left: 220px;
+      top: 148px;
+      width: 1480px;
+      background: #ffffff;
+      border: 2px solid #d8d5ce;
+      border-radius: 26px;
+      box-shadow: 0 32px 80px -16px rgba(20, 18, 14, 0.18);
+      overflow: hidden;
+    }
+    .s2-p-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 24px 34px 14px;
+      border-bottom: 1.5px solid #ecebe8;
+    }
+    .s2-fav {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: #e8523a;
+      color: #ffffff;
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 700;
+      font-size: 29px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .s2-p-urltitle {
+      font-size: 33px;
+      font-weight: 600;
+      color: #1d1c1a;
+    }
+    .s2-p-domain {
+      margin-left: auto;
+      font-size: 29px;
+      color: #57544e;
+    }
+    #s2-body-wrap {
+      position: relative;
+      height: 730px;
+    }
+    .s2-pane {
+      position: absolute;
+      inset: 0;
+      padding: 22px 34px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    #s2-meta-focus {
+      border: 3px solid #2b3fb8;
+      box-shadow: 0 0 0 6px rgba(43, 63, 184, 0.14);
+      border-radius: 18px;
+      padding: 18px 22px;
+      background: #fbfcff;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .s2-focus-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .s2-tag {
+      background: #e9ecfa;
+      color: #2b3fb8;
+      border-radius: 999px;
+      padding: 7px 22px;
+      font-size: 30px;
+      font-weight: 600;
+    }
+    .s2-st-label {
+      font-size: 29px;
+      font-weight: 600;
+      color: #57544e;
+      margin-right: 6px;
+    }
+    .s2-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 2px solid #e1dfda;
+      border-radius: 999px;
+      padding: 7px 22px;
+      font-size: 29px;
+      color: #1d1c1a;
+      background: #ffffff;
+    }
+    .s2-chip.on {
+      border-color: #2b3fb8;
+      background: #e9ecfa;
+      font-weight: 700;
+      color: #2b3fb8;
+    }
+    .s2-dot { width: 14px; height: 14px; border-radius: 50%; }
+    .s2-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .s2-item {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 15px 22px;
+      border-radius: 14px;
+      font-size: 31px;
+    }
+    .s2-item.dim { opacity: 0.42; }
+    .s2-item.spot {
+      background: #f4f6fe;
+      border: 3px solid #2b3fb8;
+      font-weight: 600;
+    }
+    .s2-spine {
+      width: 7px;
+      height: 32px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .s2-hint {
+      margin-left: auto;
+      font-size: 29px;
+      color: #57544e;
+    }
+    .s2-go {
+      font-size: 30px;
+      font-weight: 700;
+      color: #ffffff;
+      padding: 5px 18px;
+      border-radius: 10px;
+      background: #2b3fb8;
+    }
+    .s2-crumbs {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 32px;
+      padding: 14px 22px;
+      border-radius: 16px;
+      background: #f4f6fe;
+      border: 3px solid #2b3fb8;
+      color: #57544e;
+    }
+    .s2-crumb-cur { color: #1d1c1a; font-weight: 700; }
+    #s2-result-pane {
+      opacity: 0;
+      align-items: center;
+      justify-content: center;
+    }
+    .s2-saved-card {
+      width: 100%;
+      background: #f4fbf1;
+      border: 3px solid #3f9a14;
+      border-radius: 22px;
+      padding: 44px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s2-ok-title {
+      font-size: 44px;
+      font-weight: 700;
+      color: #267309;
+    }
+    .s2-ok-meta {
+      margin-top: 12px;
+      font-size: 32px;
+      color: #4f4c46;
+      font-weight: 500;
+    }
+    .s2-undo-btn {
+      border: 2px solid #c8c5bd;
+      background: #ffffff;
+      padding: 16px 30px;
+      border-radius: 14px;
+      font-size: 30px;
+      font-weight: 600;
+      color: #1d1c1a;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .s2-kbd-sm {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 29px;
+      padding: 4px 14px;
+      border-radius: 8px;
+      background: #ecebe8;
+    }
+    #s2-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 62px;
+      height: 62px;
+      opacity: 0;
+      pointer-events: none;
+      filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.28));
+    }
+  </style>
+
+  <div id="root" data-composition-id="s2-save" data-width="1920" data-height="1080">
+    <!-- PHASE A: HERO TEXT EXPLANATION (0.0 -> 3.6s) -->
+    <div id="s2-hero" class="clip s2-full" data-start="0" data-duration="3.6" data-track-index="1" data-beat="save-hero">
+      <div id="s2-hero-inner">
+        <div id="s2-motif" class="s2-motif">
+          <span id="s2-hk1" class="s2-key">Ctrl</span>
+          <span id="s2-hk2" class="s2-key">Shift</span>
+          <span id="s2-hk3" class="s2-key">S</span>
+          <span class="s2-motif-sep">or Right-Click on any page</span>
+        </div>
+
+        <div id="s2-hero-h1" class="s2-hero-h1">
+          Save &amp; organize <span class="s2-hl-wrap"><span id="s2-hl-bar" data-layout-ignore></span>from any tab</span>
+        </div>
+
+        <div id="s2-hero-sub" class="s2-hero-sub">
+          Tag links, set status, and pick nested subfolders
+        </div>
+
+        <div id="s2-hero-pills" class="s2-hero-pills">
+          <span class="s2-hpill" style="color:#2b3fb8;border-color:#b8c3f4">#tags</span>
+          <span class="s2-hpill">● To-read status</span>
+          <span class="s2-hpill">Drive-style subfolders ▸</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE B: FOCUSED UI DEMO (3.6 -> 9.0s) -->
+    <div id="s2-demo" class="clip s2-full" data-start="3.6" data-duration="5.4" data-track-index="1" data-beat="save-demo">
+      <div id="s2-demo-inner" class="s2-full">
+        <div id="s2-topbar">
+          <div class="s2-title">Quick Save Popup</div>
+          <div class="s2-step-wrap">
+            <div id="s2-step1" class="s2-step-badge">1 · Add #tags &amp; To-read status</div>
+            <div id="s2-step2" class="s2-step-badge" style="opacity:0">2 · Drill into nested subfolders</div>
+            <div id="s2-step3" class="s2-step-badge" style="opacity:0;background:#267309">✓ Filed in Dev / Rust</div>
+          </div>
+        </div>
+
+        <div id="s2-picker">
+          <div class="s2-p-head">
+            <div class="s2-fav">R</div>
+            <div class="s2-p-urltitle">Async Rust in Practice</div>
+            <div class="s2-p-domain">tokio.rs</div>
+          </div>
+
+          <div id="s2-body-wrap">
+            <!-- Step 1: Spotlight on Tags + Status, then Dev subfolder row -->
+            <div id="s2-root-pane" class="s2-pane">
+              <div id="s2-meta-focus">
+                <div class="s2-focus-row">
+                  <span class="s2-st-label">Tags</span>
+                  <span id="s2-tag1" class="s2-tag">#rust</span>
+                  <span id="s2-tag2" class="s2-tag">#async</span>
+                </div>
+                <div class="s2-focus-row">
+                  <span class="s2-st-label">Status</span>
+                  <span class="s2-chip"><span class="s2-dot" style="background:#e8523a"></span>Inbox</span>
+                  <span class="s2-chip on"><span class="s2-dot" style="background:#1b84d6"></span>To read</span>
+                  <span class="s2-chip"><span class="s2-dot" style="background:#3f9a14"></span>Done</span>
+                </div>
+              </div>
+
+              <div class="s2-list">
+                <div class="s2-item dim">
+                  <span class="s2-spine" style="background:#6a6761"></span>
+                  <span>Inbox</span>
+                  <span class="s2-hint">unsorted</span>
+                </div>
+                <div id="s2-dev-row" class="s2-item spot">
+                  <span class="s2-spine" style="background:#e8523a"></span>
+                  <span>🦀  Dev</span>
+                  <span class="s2-hint">4 nested subfolders</span>
+                  <span class="s2-go">Open ▸</span>
+                </div>
+                <div class="s2-item dim">
+                  <span class="s2-spine" style="background:#7455dc"></span>
+                  <span>🧠  AI &amp; ML</span>
+                  <span class="s2-hint">recent</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2: Spotlight on Google-Drive-style Subfolder Picker -->
+            <div id="s2-sub-pane" class="s2-pane" style="opacity:0">
+              <div class="s2-crumbs">
+                <span style="font-weight:700;color:#2b3fb8">‹ Folders</span>
+                <span>/</span>
+                <span>🦀 Dev</span>
+                <span>/</span>
+                <span class="s2-crumb-cur">Rust &amp; Systems</span>
+              </div>
+
+              <div class="s2-list">
+                <div id="s2-save-here" class="s2-item spot" style="background:#e9ecfa">
+                  <span class="s2-spine" style="background:#e8523a"></span>
+                  <span>Save here in Dev / Rust &amp; Systems</span>
+                  <span class="s2-go">Save ↵</span>
+                </div>
+                <div class="s2-item">
+                  <span class="s2-spine" style="background:#e8523a"></span>
+                  <span>Async &amp; Tokio</span>
+                  <span class="s2-hint">subfolder ▸</span>
+                </div>
+                <div class="s2-item">
+                  <span class="s2-spine" style="background:#e8523a"></span>
+                  <span>WebAssembly</span>
+                  <span class="s2-hint">subfolder ▸</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 3: Saved Confirmation -->
+            <div id="s2-result-pane" class="s2-pane">
+              <div class="s2-saved-card">
+                <div>
+                  <div class="s2-ok-title">✓ Saved to Dev / Rust &amp; Systems</div>
+                  <div class="s2-ok-meta">To read · #rust #async</div>
+                </div>
+                <div class="s2-undo-btn">
+                  <span>Undo</span>
+                  <span class="s2-kbd-sm">Ctrl Z</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <svg id="s2-cursor" data-layout-ignore viewBox="0 0 28 28">
+          <path d="M4 3l20 9.5-8.5 2.6L12 24 4 3z" fill="#1d1c1a" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    // --- PHASE A: KINETIC HERO (0.0 -> 3.6s) ---
+    tl.fromTo("#s2-motif", { y: -22, opacity: 0, scale: 0.94 }, { y: 0, opacity: 1, scale: 1, duration: 0.26, ease: "power4.out" }, 0);
+    tl.fromTo(
+      ["#s2-hk1", "#s2-hk2", "#s2-hk3"],
+      { y: 0, scale: 1 },
+      { y: 6, scale: 0.94, duration: 0.09, stagger: 0.03, yoyo: true, repeat: 1, ease: "power2.out" },
+      0.16
+    );
+    tl.fromTo(
+      "#s2-hero-h1",
+      { opacity: 0, filter: "blur(10px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.24, ease: "power4.out" },
+      0.10
+    );
+    tl.fromTo("#s2-hl-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.42, ease: "expo.out" }, 0.34);
+    tl.fromTo(
+      "#s2-hero-sub",
+      { opacity: 0, filter: "blur(8px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.24, ease: "power3.out" },
+      0.22
+    );
+    tl.fromTo(
+      "#s2-hero-pills",
+      { opacity: 0, y: 14 },
+      { opacity: 1, y: 0, duration: 0.26, ease: "power3.out" },
+      0.36
+    );
+    // Clean blur-out exit at end of Hero clip
+    tl.to("#s2-hero-inner", { opacity: 0, scale: 1.03, filter: "blur(8px)", duration: 0.18, ease: "power3.in" }, 3.40);
+
+    // --- PHASE B: SPOTLIGHT UI DEMO (3.6 -> 9.0s) ---
+    tl.fromTo(
+      "#s2-demo-inner",
+      { opacity: 0, scale: 0.97, filter: "blur(8px)" },
+      { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.24, ease: "power4.out" },
+      3.60
+    );
+    tl.fromTo(["#s2-tag1", "#s2-tag2"], { scale: 0.85 }, { scale: 1, duration: 0.24, stagger: 0.08, ease: "back.out(1.6)" }, 3.78);
+
+    // Cursor moves to "Open ▸" on Dev subfolder row and clicks at 5.45s
+    tl.fromTo("#s2-cursor", { x: 1760, y: 820, opacity: 0 }, { x: 1585, y: 632, opacity: 1, duration: 0.50, ease: "power3.inOut" }, 4.88);
+    tl.to("#s2-cursor", { scale: 0.86, duration: 0.07, yoyo: true, repeat: 1 }, 5.42);
+
+    // Step 2: Google-Drive subfolder drilldown (5.52 -> 7.28s)
+    tl.set(["#s2-sub-pane", "#s2-result-pane"], { autoAlpha: 0 }, 0);
+    tl.set(["#s2-root-pane", "#s2-step1"], { autoAlpha: 0 }, 5.52);
+    tl.set("#s2-sub-pane", { autoAlpha: 1 }, 5.52);
+    tl.fromTo("#s2-step2", { opacity: 0, y: -8 }, { opacity: 1, y: 0, duration: 0.18, ease: "power3.out", immediateRender: false }, 5.52);
+    tl.fromTo(
+      "#s2-sub-pane",
+      { x: 24 },
+      { x: 0, duration: 0.22, ease: "power4.out", immediateRender: false },
+      5.52
+    );
+
+    // Cursor clicks "Save ↵" at 7.25s
+    tl.to("#s2-cursor", { x: 1585, y: 405, duration: 0.48, ease: "power3.inOut" }, 6.68);
+    tl.to("#s2-cursor", { scale: 0.86, duration: 0.07, yoyo: true, repeat: 1 }, 7.22);
+
+    // Step 3: Green confirmation holds 7.32 -> 9.0s (1.68s)
+    tl.set(["#s2-sub-pane", "#s2-step2"], { autoAlpha: 0 }, 7.32);
+    tl.set("#s2-result-pane", { autoAlpha: 1 }, 7.32);
+    tl.fromTo("#s2-step3", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(1.5)", immediateRender: false }, 7.32);
+    tl.fromTo(
+      "#s2-result-pane",
+      { scale: 0.98 },
+      { scale: 1, duration: 0.22, ease: "power4.out", immediateRender: false },
+      7.32
+    );
+    tl.to("#s2-cursor", { opacity: 0, duration: 0.18 }, 7.52);
+
+    window.__timelines["s2-save"] = tl;
+  </script>
+</template>

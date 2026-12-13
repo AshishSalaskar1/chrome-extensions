@@ -1,0 +1,282 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "DM Sans";
+      src: url("assets/fonts/dm-sans-latin-wght-normal.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #141312;
+      font-family: "DM Sans", sans-serif;
+      color: #ecebe7;
+    }
+    .s6-full { position: absolute; inset: 0; }
+
+    /* PHASE A: DARK KINETIC HERO POSTER */
+    #s6-hero-inner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0 192px;
+      text-align: center;
+      gap: 32px;
+    }
+    .s6-stack-row {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+    .s6-spill {
+      background: #1d1c1a;
+      border: 2px solid #353430;
+      border-radius: 999px;
+      padding: 10px 26px;
+      font-size: 29px;
+      font-weight: 600;
+      color: #ecebe7;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .s6-hero-h1 {
+      font-family: "Outfit", sans-serif;
+      font-weight: 700;
+      font-size: 102px;
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+      color: #ecebe7;
+      max-width: 1440px;
+    }
+    .s6-hero-sub {
+      font-size: 40px;
+      font-weight: 500;
+      color: #b5b1a8;
+      max-width: 1240px;
+    }
+
+    /* PHASE B: SPOTLIGHT AI DEMO */
+    #s6-topbar {
+      position: absolute;
+      left: 104px;
+      right: 104px;
+      top: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s6-title {
+      font-family: "Outfit", sans-serif;
+      font-weight: 700;
+      font-size: 48px;
+      letter-spacing: -0.025em;
+      color: #ecebe7;
+      white-space: nowrap;
+    }
+    .s6-step-badge {
+      background: #25284a;
+      border: 2px solid #9aa8ff;
+      color: #ecebe7;
+      border-radius: 999px;
+      padding: 10px 26px;
+      font-size: 29px;
+      font-weight: 600;
+    }
+    #s6-chat-card {
+      position: absolute;
+      left: 104px;
+      right: 104px;
+      top: 146px;
+      bottom: 64px;
+      background: #1d1c1a;
+      border: 2px solid #302f2c;
+      border-radius: 26px;
+      padding: 30px 38px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    #s6-user-msg {
+      align-self: flex-end;
+      background: #25284a;
+      border: 2px solid #535ba3;
+      color: #ecebe7;
+      border-radius: 24px 24px 6px 24px;
+      padding: 16px 30px;
+      font-size: 32px;
+      font-weight: 600;
+    }
+    #s6-tools-box {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 14px 18px;
+      border-radius: 18px;
+      border: 2.5px solid #9aa8ff;
+      background: #232220;
+    }
+    .s6-step {
+      background: #2c2b28;
+      border: 1.5px solid #42403c;
+      border-radius: 999px;
+      padding: 8px 22px;
+      font-size: 29px;
+      color: #b5b1a8;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+    }
+    .s6-chk {
+      color: #7fd44a;
+      font-weight: 700;
+    }
+    .s6-ans-lead {
+      font-size: 32px;
+      font-weight: 600;
+      color: #ecebe7;
+      opacity: 0;
+    }
+    .s6-ans-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .s6-aitem {
+      background: #272624;
+      border: 2px solid #3c3b36;
+      border-radius: 16px;
+      padding: 18px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 31px;
+      opacity: 0;
+    }
+    .s6-aname { font-weight: 600; color: #ecebe7; }
+    .s6-ameta { font-size: 29px; color: #b5b1a8; }
+    .s6-abadge {
+      font-size: 29px;
+      font-weight: 600;
+      padding: 5px 18px;
+      border-radius: 999px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s6-ai" data-width="1920" data-height="1080">
+    <!-- PHASE A: DARK HERO TEXT EXPLANATION (0.0 -> 3.5s) -->
+    <div id="s6-hero" class="clip s6-full" data-start="0" data-duration="3.5" data-track-index="1" data-beat="ai-hero">
+      <div id="s6-hero-inner">
+        <div id="s6-stack" class="s6-stack-row">
+          <span class="s6-spill"><span style="color:#7fd44a">●</span> Ollama Local</span>
+          <span class="s6-spill">OpenAI</span>
+          <span class="s6-spill">Azure</span>
+          <span class="s6-spill" style="border-color:#9aa8ff;color:#9aa8ff">100% Local DB</span>
+        </div>
+
+        <div id="s6-hero-h1" class="s6-hero-h1">
+          Chat privately with <span style="color:#9aa8ff">your saved library</span>
+        </div>
+
+        <div id="s6-hero-sub" class="s6-hero-sub">
+          Ask what is pending using local or cloud models
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE B: SPOTLIGHT AI DEMO (3.5 -> 9.45s) -->
+    <div id="s6-demo" class="clip s6-full" data-start="3.5" data-duration="5.95" data-track-index="1" data-beat="ai-demo">
+      <div id="s6-demo-inner" class="s6-full">
+        <div id="s6-topbar">
+          <div class="s6-title">AI Bookmark Assistant</div>
+          <div class="s6-step-badge">Read-only tools query local IndexedDB</div>
+        </div>
+
+        <div id="s6-chat-card">
+          <div id="s6-user-msg">What is pending or overdue in my Rust and AI folders?</div>
+
+          <div id="s6-tools-box">
+            <span id="s6-st1" class="s6-step">
+              <span class="s6-chk">✓</span>
+              <span>get_overview</span>
+              <span style="color:#ecebe7">· 34 saved, 2 reminders</span>
+            </span>
+            <span id="s6-st2" class="s6-step">
+              <span class="s6-chk">✓</span>
+              <span>search_bookmarks</span>
+              <span style="color:#ecebe7">· "rust, ai" → 3 matches</span>
+            </span>
+          </div>
+
+          <div id="s6-lead" class="s6-ans-lead">Active reading queue across Rust &amp; AI:</div>
+
+          <div class="s6-ans-list">
+            <div id="s6-a1" class="s6-aitem" style="border-left:7px solid #a78bfa">
+              <div>
+                <span class="s6-aname">1. Attention Is All You Need</span>
+                <span class="s6-ameta">  ·  🧠 AI &amp; Agents</span>
+              </div>
+              <span class="s6-abadge" style="background:#3d2222;color:#ff7b7b">⏰ Due today</span>
+            </div>
+
+            <div id="s6-a2" class="s6-aitem" style="border-left:7px solid #ff7a5c">
+              <div>
+                <span class="s6-aname">2. Tokio Runtime Scheduler Deep Dive</span>
+                <span class="s6-ameta">  ·  🦀 Dev / Rust</span>
+              </div>
+              <span class="s6-abadge" style="background:#25284a;color:#9aa8ff">● To read · 6d</span>
+            </div>
+
+            <div id="s6-a3" class="s6-aitem" style="border-left:7px solid #7fd44a">
+              <div>
+                <span class="s6-aname">3. Async Rust in Practice</span>
+                <span class="s6-ameta">  ·  🦀 Dev / Rust</span>
+              </div>
+              <span class="s6-abadge" style="background:#1e361a;color:#7fd44a">✓ Finished today</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    // --- PHASE A: DARK KINETIC HERO (0.0 -> 3.5s) ---
+    tl.fromTo("#s6-stack", { y: -16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.24, ease: "power4.out" }, 0);
+    tl.fromTo("#s6-hero-h1", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.24, ease: "power4.out" }, 0.10);
+    tl.fromTo("#s6-hero-sub", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.24, ease: "power3.out" }, 0.22);
+    tl.to("#s6-hero-inner", { opacity: 0, scale: 1.03, filter: "blur(8px)", duration: 0.18, ease: "power3.in" }, 3.30);
+
+    // --- PHASE B: SPOTLIGHT AI DEMO (3.5 -> 9.45s) ---
+    tl.fromTo(
+      "#s6-demo-inner",
+      { opacity: 0, scale: 0.97, filter: "blur(8px)" },
+      { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.24, ease: "power4.out" },
+      3.50
+    );
+    tl.fromTo("#s6-user-msg", { opacity: 0, scale: 0.95, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.24, ease: "power4.out" }, 3.66);
+
+    // Spotlight on read-only local DB tool chips
+    tl.fromTo("#s6-st1", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(1.4)" }, 4.02);
+    tl.fromTo("#s6-st2", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(1.4)" }, 4.38);
+
+    // Shift focus onto streamed reading queue results
+    tl.to("#s6-tools-box", { borderColor: "#353430", duration: 0.25 }, 4.90);
+    tl.fromTo("#s6-lead", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.20, ease: "power3.out" }, 4.90);
+    tl.fromTo("#s6-a1", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.24, ease: "power4.out" }, 5.15);
+    tl.fromTo("#s6-a2", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.24, ease: "power4.out" }, 5.42);
+    tl.fromTo("#s6-a3", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.24, ease: "power4.out" }, 5.68);
+    tl.set("#s6-demo-inner", { opacity: 0 }, 9.35);
+
+    window.__timelines["s6-ai"] = tl;
+  </script>
+</template>

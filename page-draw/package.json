@@ -1,0 +1,19 @@
+{
+  "name": "page-draw",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "icons": "python3 scripts/make-icons.py",
+    "build": "tsc --noEmit && vite build --mode content && vite build --mode background",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "local-install": "npm run build && rm -rf local-install && cp -r dist local-install"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.280",
+    "typescript": "^5.6.0",
+    "vite": "^5.4.0",
+    "vitest": "^2.1.0"
+  }
+}

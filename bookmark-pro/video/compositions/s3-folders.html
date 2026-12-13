@@ -1,0 +1,501 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "DM Sans";
+      src: url("assets/fonts/dm-sans-latin-wght-normal.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #eae7e1;
+      font-family: "DM Sans", sans-serif;
+      color: #1d1c1a;
+    }
+    .s3-full { position: absolute; inset: 0; }
+
+    /* PHASE A: KINETIC HERO POSTER */
+    #s3-hero-inner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0 192px;
+      text-align: center;
+      gap: 32px;
+    }
+    .s3-slot-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background: #ffffff;
+      border: 2px solid #d5d2ca;
+      padding: 16px 32px;
+      border-radius: 24px;
+      box-shadow: 0 16px 38px rgba(20, 18, 14, 0.08);
+    }
+    #s3-slot-spine {
+      width: 10px;
+      height: 54px;
+      border-radius: 5px;
+      background: #6a6761;
+    }
+    .s3-slot-window {
+      width: 64px;
+      height: 60px;
+      overflow: hidden;
+      position: relative;
+    }
+    #s3-slot-strip {
+      display: flex;
+      flex-direction: column;
+    }
+    .s3-slot-item {
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 46px;
+    }
+    .s3-slot-label {
+      font-size: 34px;
+      font-weight: 700;
+      color: #1d1c1a;
+    }
+    .s3-hero-dots {
+      display: flex;
+      gap: 10px;
+      margin-left: 12px;
+    }
+    .s3-hdot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+    }
+    .s3-hero-h1 {
+      font-family: "Outfit", sans-serif;
+      font-weight: 700;
+      font-size: 104px;
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0 24px;
+      max-width: 1420px;
+    }
+    .s3-hw { color: #b5b1a8; }
+    .s3-hero-sub {
+      font-size: 40px;
+      font-weight: 500;
+      color: #4f4c46;
+      max-width: 1220px;
+    }
+
+    /* PHASE B: FOCUSED SPOTLIGHT UI DEMO */
+    #s3-demo-inner {
+      background: #f5f4f2;
+    }
+    #s3-topbar {
+      position: absolute;
+      left: 104px;
+      right: 104px;
+      top: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s3-title {
+      font-family: "Outfit", sans-serif;
+      font-weight: 700;
+      font-size: 48px;
+      letter-spacing: -0.025em;
+    }
+    .s3-step-badge {
+      background: #2b3fb8;
+      color: #ffffff;
+      font-size: 30px;
+      font-weight: 600;
+      padding: 10px 26px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(43, 63, 184, 0.24);
+    }
+    #s3-sidebar {
+      position: absolute;
+      left: 104px;
+      top: 152px;
+      width: 456px;
+      height: 840px;
+      background: #ffffff;
+      border: 2px solid #e1dfda;
+      border-radius: 22px;
+      padding: 24px 22px;
+      box-shadow: 0 20px 50px -14px rgba(20, 18, 14, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .s3-sec-title {
+      font-size: 29px;
+      font-weight: 600;
+      color: #57544e;
+      padding: 4px 12px 10px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .s3-frow {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      font-size: 31px;
+      font-weight: 500;
+      position: relative;
+    }
+    .s3-frow.dim { opacity: 0.40; }
+    .s3-frow.spot {
+      background: #f0f3fe;
+      border: 3px solid #2b3fb8;
+      color: #1d1c1a;
+      font-weight: 700;
+    }
+    .s3-fspine {
+      width: 7px;
+      height: 34px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .s3-fcount {
+      margin-left: auto;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 29px;
+      color: #57544e;
+    }
+    .s3-more {
+      margin-left: auto;
+      padding: 2px 14px;
+      border-radius: 10px;
+      background: #2b3fb8;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .s3-indent {
+      margin-left: 28px;
+      padding-left: 20px;
+      border-left: 2.5px solid #e1dfda;
+      opacity: 0.40;
+    }
+    #s3-popover {
+      position: absolute;
+      left: 584px;
+      top: 236px;
+      width: 492px;
+      background: #ffffff;
+      border: 3px solid #2b3fb8;
+      border-radius: 24px;
+      padding: 26px 26px;
+      box-shadow: 0 30px 70px rgba(20, 18, 14, 0.22), 0 0 0 6px rgba(43, 63, 184, 0.14);
+      opacity: 0;
+    }
+    .s3-pop-lbl {
+      font-size: 29px;
+      font-weight: 700;
+      color: #1d1c1a;
+      margin-bottom: 16px;
+    }
+    .s3-swatches {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+    .s3-sw {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+    }
+    .s3-emojis {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+    }
+    .s3-em {
+      height: 62px;
+      border-radius: 14px;
+      background: #f5f4f2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+    }
+    .s3-em.pick {
+      background: #e9ecfa;
+      border: 3px solid #2b3fb8;
+    }
+    #s3-cards-col {
+      position: absolute;
+      left: 1102px;
+      top: 152px;
+      width: 714px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .s3-card {
+      position: relative;
+      background: #ffffff;
+      border: 2px solid #e1dfda;
+      border-radius: 20px;
+      padding: 28px 30px 28px 42px;
+      box-shadow: 0 12px 32px -10px rgba(20, 18, 14, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .s3-card.dim { opacity: 0.40; }
+    .s3-card-spine {
+      position: absolute;
+      left: 0;
+      top: 18px;
+      bottom: 18px;
+      width: 9px;
+      border-radius: 0 6px 6px 0;
+    }
+    .s3-card-title { font-size: 33px; font-weight: 600; color: #1d1c1a; }
+    .s3-card-meta { font-size: 29px; color: #57544e; }
+    .s3-card-tags { display: flex; gap: 12px; align-items: center; margin-top: 4px; }
+    .s3-pill {
+      font-size: 29px;
+      padding: 5px 18px;
+      border-radius: 999px;
+      background: #ecebe8;
+      color: #1d1c1a;
+      font-weight: 500;
+    }
+    #s3-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 62px;
+      height: 62px;
+      opacity: 0;
+      pointer-events: none;
+      filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.28));
+    }
+  </style>
+
+  <div id="root" data-composition-id="s3-folders" data-width="1920" data-height="1080">
+    <!-- PHASE A: HERO TEXT EXPLANATION (0.0 -> 3.5s) -->
+    <div id="s3-hero" class="clip s3-full" data-start="0" data-duration="3.5" data-track-index="1" data-beat="folders-hero">
+      <div id="s3-hero-inner">
+        <div id="s3-slot-card" class="s3-slot-row">
+          <span id="s3-slot-spine"></span>
+          <div class="s3-slot-window" data-layout-allow-overflow>
+            <div id="s3-slot-strip" data-layout-ignore>
+              <div class="s3-slot-item">📁</div>
+              <div class="s3-slot-item">🦀</div>
+              <div class="s3-slot-item">🧠</div>
+              <div class="s3-slot-item">🚀</div>
+            </div>
+          </div>
+          <span class="s3-slot-label">DevOps</span>
+          <div class="s3-hero-dots">
+            <span class="s3-hdot" style="background:#e8523a"></span>
+            <span class="s3-hdot" style="background:#d9930b"></span>
+            <span class="s3-hdot" style="background:#3f9a14"></span>
+            <span class="s3-hdot" style="background:#1b84d6"></span>
+            <span class="s3-hdot" style="background:#0c857f"></span>
+            <span class="s3-hdot" style="background:#7455dc"></span>
+          </div>
+        </div>
+
+        <div class="s3-hero-h1">
+          <span id="s3-w1" class="s3-hw">Spot</span>
+          <span id="s3-w2" class="s3-hw">any</span>
+          <span id="s3-w3" class="s3-hw">folder</span>
+          <span id="s3-w4" class="s3-hw">at</span>
+          <span id="s3-w5" class="s3-hw">a</span>
+          <span id="s3-w6" class="s3-hw" style="color:#0c857f">glance</span>
+        </div>
+
+        <div id="s3-hero-sub" class="s3-hero-sub">
+          Give every folder a color spine and custom emoji
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE B: SPOTLIGHT UI DEMO (3.5 -> 8.5s) -->
+    <div id="s3-demo" class="clip s3-full" data-start="3.5" data-duration="5" data-track-index="1" data-beat="folders-demo">
+      <div id="s3-demo-inner" class="s3-full">
+        <div id="s3-topbar">
+          <div class="s3-title">Color Spines &amp; Emoji Folders</div>
+          <div id="s3-badge" class="s3-step-badge">Click ⋯ on a folder → Pick color &amp; emoji</div>
+        </div>
+
+        <div id="s3-sidebar">
+          <div class="s3-sec-title">
+            <span>Folders</span>
+            <span style="color:#2b3fb8">+ New</span>
+          </div>
+
+          <div class="s3-frow dim">
+            <span class="s3-fspine" style="background:#e8523a"></span>
+            <span>🦀  Dev</span>
+            <span class="s3-fcount">12</span>
+          </div>
+          <div class="s3-indent">
+            <div class="s3-frow">
+              <span class="s3-fspine" style="background:#e8523a"></span>
+              <span>Rust &amp; Systems</span>
+              <span class="s3-fcount">5</span>
+            </div>
+          </div>
+
+          <div class="s3-frow dim">
+            <span class="s3-fspine" style="background:#7455dc"></span>
+            <span>🧠  AI &amp; Agents</span>
+            <span class="s3-fcount">9</span>
+          </div>
+
+          <div id="s3-target-row" class="s3-frow spot">
+            <span id="s3-devops-spine" class="s3-fspine" style="background:#6a6761"></span>
+            <span id="s3-devops-before">📁  DevOps</span>
+            <span id="s3-devops-after" style="opacity:0;position:absolute;left:42px">🚀  DevOps</span>
+            <span class="s3-more">⋯</span>
+          </div>
+
+          <div class="s3-frow dim">
+            <span class="s3-fspine" style="background:#3f9a14"></span>
+            <span>🎨  Design Systems</span>
+            <span class="s3-fcount">6</span>
+          </div>
+        </div>
+
+        <div id="s3-popover">
+          <div class="s3-pop-lbl">8 Spine Colors</div>
+          <div class="s3-swatches">
+            <span class="s3-sw" style="background:#e8523a"></span>
+            <span class="s3-sw" style="background:#d9930b"></span>
+            <span class="s3-sw" style="background:#3f9a14"></span>
+            <span class="s3-sw" style="background:#1b84d6"></span>
+            <span class="s3-sw" style="background:#7455dc"></span>
+            <span id="s3-sw-teal" class="s3-sw" style="background:#0c857f;outline:4px solid #1d1c1a;outline-offset:3px"></span>
+          </div>
+          <div class="s3-pop-lbl">300+ Custom Emojis</div>
+          <div class="s3-emojis">
+            <span id="s3-em-rocket" class="s3-em pick">🚀</span>
+            <span class="s3-em">🐳</span>
+            <span class="s3-em">⚡</span>
+            <span class="s3-em">🛠️</span>
+            <span class="s3-em">📦</span>
+            <span class="s3-em">🔒</span>
+          </div>
+        </div>
+
+        <div id="s3-cards-col">
+          <div id="s3-c1" class="s3-card">
+            <span id="s3-c1-spine" class="s3-card-spine" style="background:#6a6761"></span>
+            <div class="s3-card-title">PostgreSQL 17 Planner</div>
+            <div id="s3-c1-meta" class="s3-card-meta">postgresql.org · 📁 DevOps</div>
+            <div id="s3-c1-meta2" class="s3-card-meta" style="opacity:0;position:absolute;top:76px;color:#0c857f;font-weight:700">postgresql.org · 🚀 DevOps</div>
+            <div class="s3-card-tags">
+              <span class="s3-pill">● To read</span>
+              <span class="s3-pill" style="background:#e9ecfa;color:#2b3fb8">#database</span>
+            </div>
+          </div>
+
+          <div id="s3-c2" class="s3-card">
+            <span id="s3-c2-spine" class="s3-card-spine" style="background:#6a6761"></span>
+            <div class="s3-card-title">Kamal Zero-Downtime Rollouts</div>
+            <div id="s3-c2-meta" class="s3-card-meta">kamal-deploy.org · 📁 DevOps</div>
+            <div id="s3-c2-meta2" class="s3-card-meta" style="opacity:0;position:absolute;top:76px;color:#0c857f;font-weight:700">kamal-deploy.org · 🚀 DevOps</div>
+            <div class="s3-card-tags">
+              <span class="s3-pill">● Inbox</span>
+              <span class="s3-pill" style="background:#e9ecfa;color:#2b3fb8">#deploy</span>
+            </div>
+          </div>
+
+          <div class="s3-card dim">
+            <span class="s3-card-spine" style="background:#e8523a"></span>
+            <div class="s3-card-title">Async Rust in Practice</div>
+            <div class="s3-card-meta">tokio.rs · 🦀 Rust &amp; Systems</div>
+          </div>
+        </div>
+
+        <svg id="s3-cursor" data-layout-ignore viewBox="0 0 28 28">
+          <path d="M4 3l20 9.5-8.5 2.6L12 24 4 3z" fill="#1d1c1a" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    // --- PHASE A: KINETIC HERO (0.0 -> 3.5s) ---
+    tl.fromTo("#s3-slot-card", { y: -18, opacity: 0, scale: 0.94 }, { y: 0, opacity: 1, scale: 1, duration: 0.25, ease: "power4.out" }, 0);
+    // Emoji slot-machine roll 📁 -> 🦀 -> 🧠 -> 🚀 & spine color morph
+    tl.to("#s3-slot-strip", { y: -180, duration: 0.62, ease: "back.out(1.3)" }, 0.32);
+    tl.to("#s3-slot-spine", { backgroundColor: "#0c857f", duration: 0.4, ease: "power2.out" }, 0.48);
+
+    // Per-word grey-to-ink reveal (zero position translate, per motion.md)
+    tl.to(
+      ["#s3-w1", "#s3-w2", "#s3-w3", "#s3-w4", "#s3-w5"],
+      { color: "#1d1c1a", duration: 0.16, stagger: 0.07, ease: "power2.out" },
+      0.08
+    );
+    tl.fromTo(
+      "#s3-hero-sub",
+      { opacity: 0, filter: "blur(8px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.24, ease: "power3.out" },
+      0.24
+    );
+    tl.to("#s3-hero-inner", { opacity: 0, scale: 1.03, filter: "blur(8px)", duration: 0.18, ease: "power3.in" }, 3.30);
+
+    // --- PHASE B: SPOTLIGHT UI DEMO (3.5 -> 8.5s) ---
+    tl.fromTo(
+      "#s3-demo-inner",
+      { opacity: 0, scale: 0.97, filter: "blur(8px)" },
+      { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.24, ease: "power4.out" },
+      3.50
+    );
+
+    // Cursor clicks ⋯ on DevOps row at 4.62s
+    tl.fromTo("#s3-cursor", { x: 960, y: 820, opacity: 0 }, { x: 506, y: 548, opacity: 1, duration: 0.50, ease: "power3.inOut" }, 4.05);
+    tl.to("#s3-cursor", { scale: 0.86, duration: 0.07, yoyo: true, repeat: 1 }, 4.58);
+
+    // Open Emoji & Spine Picker in center column
+    tl.fromTo(
+      "#s3-popover",
+      { opacity: 0, scale: 0.92, x: -16 },
+      { opacity: 1, scale: 1, x: 0, duration: 0.24, ease: "power4.out" },
+      4.66
+    );
+
+    // Click teal swatch -> click 🚀 emoji at 6.22s
+    tl.to("#s3-cursor", { x: 896, y: 334, duration: 0.45, ease: "power3.inOut" }, 5.05);
+    tl.to("#s3-cursor", { scale: 0.86, duration: 0.07, yoyo: true, repeat: 1 }, 5.52);
+    tl.to(["#s3-devops-spine", "#s3-c1-spine", "#s3-c2-spine"], { backgroundColor: "#0c857f", duration: 0.2 }, 5.58);
+
+    tl.to("#s3-cursor", { x: 642, y: 470, duration: 0.42, ease: "power3.inOut" }, 5.72);
+    tl.to("#s3-cursor", { scale: 0.86, duration: 0.07, yoyo: true, repeat: 1 }, 6.18);
+
+    // Update folder & card spines live and highlight cards!
+    tl.set(["#s3-devops-before", "#s3-c1-meta", "#s3-c2-meta"], { opacity: 0 }, 6.26);
+    tl.fromTo(
+      ["#s3-devops-after", "#s3-c1-meta2", "#s3-c2-meta2"],
+      { opacity: 0, scale: 0.95 },
+      { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(1.6)" },
+      6.26
+    );
+    tl.to(["#s3-c1", "#s3-c2"], { borderColor: "#0c857f", duration: 0.24 }, 6.28);
+    tl.to("#s3-cursor", { opacity: 0, duration: 0.2 }, 6.60);
+
+    window.__timelines["s3-folders"] = tl;
+  </script>
+</template>

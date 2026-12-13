@@ -1,0 +1,32 @@
+const wrap = (body: string) =>
+  `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+
+export const ICONS: Record<string, string> = {
+  select: wrap('<path d="M5 3l14 7-6 2-2 6z"/>'),
+  rect: wrap('<rect x="4" y="5" width="16" height="14" rx="2"/>'),
+  ellipse: wrap('<ellipse cx="12" cy="12" rx="9" ry="7"/>'),
+  arrow: wrap('<path d="M5 19L19 5M9 5h10v10"/>'),
+  line: wrap('<path d="M5 19L19 5"/>'),
+  pen: wrap('<path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 013 3L8 19z"/><path d="M14 7l3 3"/>'),
+  highlighter: wrap('<path d="M9 14l6-6 4 4-6 6z"/><path d="M9 14l-4 5h5l3-3"/><path d="M4 21h16" opacity=".5"/>'),
+  text: wrap('<path d="M5 6V4h14v2M12 4v16M9 20h6"/>'),
+  eraser: wrap('<path d="M8 20h11M5 14l8-9a2 2 0 013 0l3 3a2 2 0 010 3l-6 6H8z"/><path d="M9 11l5 5"/>'),
+  browse: wrap('<path d="M9 11V5a1.5 1.5 0 013 0v5m0-1V4.5a1.5 1.5 0 013 0V10m0-3a1.5 1.5 0 013 0v7a6 6 0 01-6 6h-1a6 6 0 01-5-3l-3-5a1.5 1.5 0 012.4-1.7L9 14"/>'),
+  undo: wrap('<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/>'),
+  redo: wrap('<path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 000 12h3"/>'),
+  trash: wrap('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>'),
+  clear: wrap('<path d="M4 6h16M7 6l1 14h8l1-14"/><path d="M9.5 10.5l5 5M14.5 10.5l-5 5"/>'),
+  download: wrap('<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>'),
+  close: wrap('<path d="M6 6l12 12M18 6L6 18"/>'),
+  props: wrap('<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>'),
+  front: wrap('<rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M15 5H6.5A1.5 1.5 0 005 6.5V15"/>'),
+  back: wrap('<rect x="4" y="4" width="11" height="11" rx="1.5"/><path d="M9 20h8.5a1.5 1.5 0 001.5-1.5V10" opacity=".6"/>'),
+  duplicate: wrap('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/>'),
+  group: wrap('<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M3 14h4v7H3zM14 3h7v4h-7z" opacity=".5"/>'),
+  laser: wrap('<circle cx="12" cy="12" r="3" fill="currentColor"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>'),
+  eyedropper: wrap('<path d="M14 5l5 5M16 3.5a2.1 2.1 0 013 3L9 16.5 6 17l.5-3z"/><path d="M5 21l1.5-3.5"/>'),
+  collapse: wrap('<path d="M6 6l6 6-6 6M13 6l6 6-6 6"/>'),
+  gear: wrap('<circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"/>'),
+  grip: wrap('<circle cx="9" cy="6" r="1" fill="currentColor"/><circle cx="15" cy="6" r="1" fill="currentColor"/><circle cx="9" cy="12" r="1" fill="currentColor"/><circle cx="15" cy="12" r="1" fill="currentColor"/><circle cx="9" cy="18" r="1" fill="currentColor"/><circle cx="15" cy="18" r="1" fill="currentColor"/>'),
+  ungroup: wrap('<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'),
+};

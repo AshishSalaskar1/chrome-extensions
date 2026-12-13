@@ -1,0 +1,626 @@
+{
+ "version": 1,
+ "exportedAt": 1797163763153,
+ "bookmarks": [
+  {
+   "id": "b-0",
+   "url": "https://react.dev",
+   "normalizedUrl": "https://react.dev",
+   "title": "React",
+   "folderId": "f-react",
+   "tags": [
+    "docs",
+    "frontend"
+   ],
+   "status": "to-read",
+   "remindAt": null,
+   "createdAt": 1797163763153,
+   "updatedAt": 1797163763153,
+   "favicon": "https://www.google.com/s2/favicons?domain=react.dev&sz=64"
+  },
+  {
+   "id": "b-1",
+   "url": "https://react.dev/learn/you-might-not-need-an-effect",
+   "normalizedUrl": "https://react.dev/learn/you-might-not-need-an-effect",
+   "title": "You Might Not Need an Effect",
+   "folderId": "f-react",
+   "tags": [
+    "article",
+    "frontend",
+    "must-read"
+   ],
+   "status": "to-read",
+   "remindAt": null,
+   "createdAt": 1797134963153,
+   "updatedAt": 1797134963153,
+   "favicon": "https://www.google.com/s2/favicons?domain=react.dev&sz=64"
+  },
+  {
+   "id": "b-2",
+   "url": "https://tanstack.com/query/latest",
+   "normalizedUrl": "https://tanstack.com/query/latest",
+   "title": "TanStack Query",
+   "folderId": "f-react",
+   "tags": [
+    "library",
+    "frontend"
+   ],
+   "status": "done",
+   "remindAt": null,
+   "createdAt": 1797106163153,
+   "updatedAt": 1797106163153,
+   "favicon": "https://www.google.com/s2/favicons?domain=tanstack.com&sz=64"
+  },
+  {
+   "id": "b-3",
+   "url": "https://zustand.docs.pmnd.rs",
+   "normalizedUrl": "https://zustand.docs.pmnd.rs",
+   "title": "Zustand",
+   "folderId": "f-react",
+   "tags": [
+    "library",
+    "state"
+   ],
+   "status": "done",
+   "remindAt": null,
+   "createdAt": 1797077363153,
+   "updatedAt": 1797077363153,
+   "favicon": "https://www.google.com/s2/favicons?domain=zustand.docs.pmnd.rs&sz=64"
+  },
+  {
+   "id": "b-4",
+   "url": "https://tailwindcss.com/docs",
+   "normalizedUrl": "https://tailwindcss.com/docs",
+   "title": "Tailwind CSS Docs",
+   "folderId": "f-react",
+   "tags": [
+    "docs",
+    "css"
+   ],
+   "status": "done",
+   "remindAt": null,
+   "createdAt": 1797048563153,
+   "updatedAt": 1797048563153,
+   "favicon": "https://www.google.com/s2/favicons?domain=tailwindcss.com&sz=64"
+  },
+  {
+   "id": "b-5",
+   "url": "https://vite.dev",
+   "normalizedUrl": "https://vite.dev",
+   "title": "Vite",
+   "folderId": "f-dev",
+   "tags": [
+    "tooling",
+    "frontend"
+   ],
+   "status": "done",
+   "remindAt": null,
+   "createdAt": 1797019763153,
+   "updatedAt": 1797019763153,
+   "favicon": "https://www.google.com/s2/favicons?domain=vite.dev&sz=64"
+  },
+  {
+   "id": "b-6",
+   "url": "https://www.typescriptlang.org/docs/",
+   "normalizedUrl": "https://www.typescriptlang.org/docs",
+   "title": "TypeScript Docs",
+   "folderId": "f-dev",
+   "tags": [
+    "docs",
+    "typescript"
+   ],
+   "status": "done",
+   "remindAt": null,
+   "createdAt": 1796990963153,
+   "updatedAt": 1796990963153,
+   "favicon": "https://www.google.com/s2/favicons?domain=www.typescriptlang.org&sz=64"
+  },
+  {
+   "id": "b-7",
+   "url": "https://developer.mozilla.org/en-US/docs/Web",
+   "normalizedUrl": "https://developer.mozilla.org/en-US/docs/Web",
+   "title": "MDN Web Docs",
+   "folderId": "f-dev",
+   "tags": [
+    "docs",
+    "reference"
+   ],
+   "status": "done",
+   "remindAt": null,
+   "createdAt": 1796962163153,
+   "updatedAt": 1796962163153,
+   "favicon": "https://www.google.com/s2/favicons?domain=developer.mozilla.org&sz=64"
+  },
+  {
+   "id": "b-8",
+   "url": "https://github.com/trending",
+   "normalizedUrl": "https://github.com/trending",
+   "title": "GitHub Trending",
+   "folderId": "f-dev",
+   "tags": [
+    "discover"
+   ],
+   "status": "to-read",
+   "remindAt": null,
+   "createdAt": 1796933363153,
+   "updatedAt": 1796933363153,
+   "favicon": "https://www.google.com/s2/favicons?domain=github.com&sz=64"
+  },
+  {
+   "id": "b-9",
+   "url": "https://news.ycombinator.com",
+   "normalizedUrl": "https://news.ycombinator.com",
+   "title": "Hacker News",
+   "folderId": "f-read",
+   "tags": [
+    "news",
+    "discover"
+   ],
+   "status": "to-read",
+   "remindAt": null,
+   "createdAt": 1796904563153,
+   "updatedAt": 1796904563153,
+   "favicon": "https://www.google.com/s2/favicons?domain=news.ycombinator.com&sz=64"
+  },
+  {
+   "id": "b-10",
+   "url": "https://www.rust-lang.org",
+   "normalizedUrl": "https://www.rust-lang.org",
+   "title": "Rust Programming Language",
+   "folderId": "f-rust",
+   "tags": [
+    "rust",
+    "docs"
+   ],
+   "status": "to-read",
+   "remindAt": null,
+   "createdAt": 1796875763153,
+   "updatedAt": 1796875763153,
+   "favicon": "https://www.google.com/s2/favicons?domain=www.rust-lang.org&sz=64"
+  },
+  {
+   "id": "b-11",
+   "url": "https://doc.rust-lang.org/book/",
+   "normalizedUrl": "https://doc.rust-lang.org/book",
+   "title": "The Rust Programming Language book",
+   "folderId": "f-rust",
+   "tags": [
+    "rust",
+    "book",
+    "must-read"
+   ],
+   "status": "to-read",
+   "remindAt": null,
+   "createdAt": 1796846963153,
+   "updatedAt": 1796846963153,
+   "favicon": "https://www.google.com/s2/favicons?domain=doc.rust-lang.org&sz=64"
+  },
+  {
+   "id": "b-12",
+   "url": "https://go.dev/doc/effective_go",
+   "normalizedUrl": "https://go.dev/doc/effective_go",
+   "title": "Effective Go",
+   "folderId": "f-rust",
+   "tags": [
+    "go",
+    "article"
+   ],
+   "status": "done",
+   "remindAt": null,
+   "createdAt": 1796818163153,
+   "updatedAt": 1796818163153,
+   "favicon": "https://www.google.com/s2/favicons?domain=go.dev&sz=64"
+  },
+  {
+   "id": "b-13",
+   "url": "https://tour.golang.org",
+   "normalizedUrl": "https://tour.golang.org",
+   "title": "A Tour of Go",
+   "folderId": "f-rust",
+   "tags": [
+    "go",
+    "tutorial"
+   ],
+   "status": "done",
+   "remindAt": null,
+   "createdAt": 1796789363153,
+   "updatedAt": 1796789363153,
+   "favicon": "https://www.google.com/s2/favicons?domain=tour.golang.org&sz=64"
+  },
+  {
+   "id": "b-14",
+   "url": "https://huggingface.co",
+   "normalizedUrl": "https://huggingface.co",
+   "title": "Hugging Face",
+   "folderId": "f-ai",
+   "tags": [
+    "ml",
+    "models"
+   ],
+   "status": "to-read",
+   "remindAt": null,
+   "createdAt": 1796760563153,
+   "updatedAt": 1796760563153,
+   "favicon": "https://www.google.com/s2/favicons?domain=huggingface.co&sz=64"
+  },
+  {
+   "id": "b-15",
+   "url": "https://arxiv.org/abs/1706.03762",
+   "normalizedUrl": "https://arxiv.org/abs/1706.03762",
+   "title": "Attention Is All You Need",
+   "folderId": "f-ai",
+   "tags": [
+    "paper",
+    "ml",
+    "must-read"
+   ],
+   "status": "to-read",
+   "remindAt": null,
+   "createdAt": 1796731763153,
+   "updatedAt": 1796731763153,
+   "favicon": "https://www.google.com/s2/favicons?domain=arxiv.org&sz=64"
+  },
+  {
+   "id": "b-16",
+   "url": "https://karpathy.ai/zero-to-hero.html",
+   "normalizedUrl": "https://karpathy.ai/zero-to-hero.html",
+   "title": "Neural Networks: Zero to Hero",
+   "folderId": "f-ai",
+   "tags": [
+    "course",
+    "ml"
+   ],
+   "status": "to-read",
+   "remindAt": null,
+   "createdAt": 1796702963153,
+   "updatedAt": 1796702963153,
+   "favicon": "https://www.google.com/s2/favicons?domain=karpathy.ai&sz=64"
+  },
+  {
+   "id": "b-17",
+   "url": "https://platform.openai.com/docs",
+   "normalizedUrl": "https://platform.openai.com/docs",
+   "title": "OpenAI API Docs",
+   "folderId": "f-ai",
+   "tags": [
+    "docs",
+    "api"
+   ],
+   "status": "done",
+   "remindAt": null,
+   "createdAt": 1796674163153,
+   "updatedAt": 1796674163153,
+   "favicon": "https://www.google.com/s2/favicons?domain=platform.openai.com&sz=64"
+  },
+  {
+   "id": "b-18",
+   "url": "https://docs.anthropic.com",
+   "normalizedUrl": "https://docs.anthropic.com",
+   "title": "Anthropic Docs",
+   "folderId": "f-ai",
+   "tags": [
+    "docs",
+    "api"
+   ],
+   "status": "done",
+   "remindAt": null,
+   "createdAt": 1796645363153,
+   "updatedAt": 1796645363153,
+   "favicon": "https://www.google.com/s2/favicons?domain=docs.anthropic.com&sz=64"
+  },
+  {
+   "id": "b-19",
+   "url": "https://www.figma.com/community",
+   "normalizedUrl": "https://www.figma.com/community",
+   "title": "Figma Community",
+   "folderId": "f-design",
+   "tags": [
+    "design",
+    "tools"
+   ],
+   "status": "done",
+   "remindAt": null,
+   "createdAt": 1796616563153,
+   "updatedAt": 1796616563153,
+   "favicon": "https://www.google.com/s2/favicons?domain=www.figma.com&sz=64"
+  },
+  {
+   "id": "b-20",
+   "url": "https://refactoringui.com",
+   "normalizedUrl": "https://refactoringui.com",
+   "title": "Refactoring UI",
+   "folderId": "f-design",
+   "tags": [
+    "design",
+    "book",
+    "must-read"
+   ],
+   "status": "to-read",
+   "remindAt": null,
+   "createdAt": 1796587763153,
+   "updatedAt": 1796587763153,
+   "favicon": "https://www.google.com/s2/favicons?domain=refactoringui.com&sz=64"
+  },
+  {
+   "id": "b-21",
+   "url": "https://www.nngroup.com/articles/",
+   "normalizedUrl": "https://www.nngroup.com/articles",
+   "title": "Nielsen Norman Group Articles",
+   "folderId": "f-design",
+   "tags": [
+    "ux",
+    "article"
+   ],
+   "status": "to-read",
+   "remindAt": null,
+   "createdAt": 1796558963153,
+   "updatedAt": 1796558963153,
+   "favicon": "https://www.google.com/s2/favicons?domain=www.nngroup.com&sz=64"
+  },
+  {
+   "id": "b-22",
+   "url": "https://lucide.dev",
+   "normalizedUrl": "https://lucide.dev",
+   "title": "Lucide Icons",
+   "folderId": "f-design",
+   "tags": [
+    "icons",
+    "design"
+   ],
+   "status": "done",
+   "remindAt": null,
+   "createdAt": 1796530163153,
+   "updatedAt": 1796530163153,
+   "favicon": "https://www.google.com/s2/favicons?domain=lucide.dev&sz=64"
+  },
+  {
+   "id": "b-23",
+   "url": "https://docs.docker.com",
+   "normalizedUrl": "https://docs.docker.com",
+   "title": "Docker Docs",
+   "folderId": "f-ops",
+   "tags": [
+    "docs",
+    "containers"
+   ],
+   "status": "done",
+   "remindAt": null,
+   "createdAt": 1796501363153,
+   "updatedAt": 1796501363153,
+   "favicon": "https://www.google.com/s2/favicons?domain=docs.docker.com&sz=64"
+  },
+  {
+   "id": "b-24",
+   "url": "https://kubernetes.io/docs/home/",
+   "normalizedUrl": "https://kubernetes.io/docs/home",
+   "title": "Kubernetes Docs",
+   "folderId": "f-ops",
+   "tags": [
+    "docs",
+    "containers"
+   ],
+   "status": "to-read",
+   "remindAt": null,
+   "createdAt": 1796472563153,
+   "updatedAt": 1796472563153,
+   "favicon": "https://www.google.com/s2/favicons?domain=kubernetes.io&sz=64"
+  },
+  {
+   "id": "b-25",
+   "url": "https://www.postgresql.org/docs/",
+   "normalizedUrl": "https://www.postgresql.org/docs",
+   "title": "PostgreSQL Documentation",
+   "folderId": "f-ops",
+   "tags": [
+    "docs",
+    "database"
+   ],
+   "status": "done",
+   "remindAt": null,
+   "createdAt": 1796443763153,
+   "updatedAt": 1796443763153,
+   "favicon": "https://www.google.com/s2/favicons?domain=www.postgresql.org&sz=64"
+  },
+  {
+   "id": "b-26",
+   "url": "https://sqlite.org/whentouse.html",
+   "normalizedUrl": "https://sqlite.org/whentouse.html",
+   "title": "Appropriate Uses For SQLite",
+   "folderId": "f-ops",
+   "tags": [
+    "article",
+    "database"
+   ],
+   "status": "done",
+   "remindAt": null,
+   "createdAt": 1796414963153,
+   "updatedAt": 1796414963153,
+   "favicon": "https://www.google.com/s2/favicons?domain=sqlite.org&sz=64"
+  },
+  {
+   "id": "b-27",
+   "url": "https://paulgraham.com/greatwork.html",
+   "normalizedUrl": "https://paulgraham.com/greatwork.html",
+   "title": "How to Do Great Work",
+   "folderId": "f-read",
+   "tags": [
+    "essay",
+    "must-read"
+   ],
+   "status": "to-read",
+   "remindAt": null,
+   "createdAt": 1796386163153,
+   "updatedAt": 1796386163153,
+   "favicon": "https://www.google.com/s2/favicons?domain=paulgraham.com&sz=64"
+  },
+  {
+   "id": "b-28",
+   "url": "https://martinfowler.com/articles/microservices.html",
+   "normalizedUrl": "https://martinfowler.com/articles/microservices.html",
+   "title": "Microservices",
+   "folderId": "f-read",
+   "tags": [
+    "article",
+    "architecture"
+   ],
+   "status": "to-read",
+   "remindAt": null,
+   "createdAt": 1796357363153,
+   "updatedAt": 1796357363153,
+   "favicon": "https://www.google.com/s2/favicons?domain=martinfowler.com&sz=64"
+  },
+  {
+   "id": "b-29",
+   "url": "https://www.joelonsoftware.com",
+   "normalizedUrl": "https://www.joelonsoftware.com",
+   "title": "Joel on Software",
+   "folderId": null,
+   "tags": [
+    "blog"
+   ],
+   "status": "inbox",
+   "remindAt": null,
+   "createdAt": 1796328563153,
+   "updatedAt": 1796328563153,
+   "favicon": "https://www.google.com/s2/favicons?domain=www.joelonsoftware.com&sz=64"
+  },
+  {
+   "id": "b-30",
+   "url": "https://web.dev/articles/vitals",
+   "normalizedUrl": "https://web.dev/articles/vitals",
+   "title": "Web Vitals",
+   "folderId": "f-dev",
+   "tags": [
+    "article",
+    "performance",
+    "frontend"
+   ],
+   "status": "to-read",
+   "remindAt": null,
+   "createdAt": 1796299763153,
+   "updatedAt": 1796299763153,
+   "favicon": "https://www.google.com/s2/favicons?domain=web.dev&sz=64"
+  },
+  {
+   "id": "b-31",
+   "url": "https://developer.chrome.com/docs/extensions",
+   "normalizedUrl": "https://developer.chrome.com/docs/extensions",
+   "title": "Chrome Extensions Docs",
+   "folderId": "f-dev",
+   "tags": [
+    "docs",
+    "chrome"
+   ],
+   "status": "to-read",
+   "remindAt": null,
+   "createdAt": 1796270963153,
+   "updatedAt": 1796270963153,
+   "favicon": "https://www.google.com/s2/favicons?domain=developer.chrome.com&sz=64"
+  },
+  {
+   "id": "b-32",
+   "url": "https://stackoverflow.com",
+   "normalizedUrl": "https://stackoverflow.com",
+   "title": "Stack Overflow",
+   "folderId": null,
+   "tags": [
+    "reference"
+   ],
+   "status": "inbox",
+   "remindAt": null,
+   "createdAt": 1796242163153,
+   "updatedAt": 1796242163153,
+   "favicon": "https://www.google.com/s2/favicons?domain=stackoverflow.com&sz=64"
+  },
+  {
+   "id": "b-33",
+   "url": "https://linear.app/method",
+   "normalizedUrl": "https://linear.app/method",
+   "title": "Linear Method",
+   "folderId": null,
+   "tags": [
+    "product",
+    "article"
+   ],
+   "status": "inbox",
+   "remindAt": null,
+   "createdAt": 1796213363153,
+   "updatedAt": 1796213363153,
+   "favicon": "https://www.google.com/s2/favicons?domain=linear.app&sz=64"
+  },
+  {
+   "id": "b-34",
+   "url": "https://www.youtube.com/@Fireship",
+   "normalizedUrl": "https://www.youtube.com/@Fireship",
+   "title": "Fireship",
+   "folderId": null,
+   "tags": [
+    "video",
+    "discover"
+   ],
+   "status": "inbox",
+   "remindAt": null,
+   "createdAt": 1796184563153,
+   "updatedAt": 1796184563153,
+   "favicon": "https://www.google.com/s2/favicons?domain=www.youtube.com&sz=64"
+  }
+ ],
+ "folders": [
+  {
+   "id": "f-dev",
+   "name": "Dev",
+   "parentId": null,
+   "color": 0,
+   "order": 0,
+   "createdAt": 1794571763153
+  },
+  {
+   "id": "f-react",
+   "name": "React",
+   "parentId": "f-dev",
+   "color": 1,
+   "order": 1,
+   "createdAt": 1794571763153
+  },
+  {
+   "id": "f-rust",
+   "name": "Rust & Go",
+   "parentId": "f-dev",
+   "color": 2,
+   "order": 2,
+   "createdAt": 1794571763153
+  },
+  {
+   "id": "f-ai",
+   "name": "AI & ML",
+   "parentId": null,
+   "color": 3,
+   "order": 3,
+   "createdAt": 1794571763153
+  },
+  {
+   "id": "f-design",
+   "name": "Design",
+   "parentId": null,
+   "color": 4,
+   "order": 4,
+   "createdAt": 1794571763153
+  },
+  {
+   "id": "f-ops",
+   "name": "DevOps",
+   "parentId": null,
+   "color": 5,
+   "order": 5,
+   "createdAt": 1794571763153
+  },
+  {
+   "id": "f-read",
+   "name": "Reading",
+   "parentId": null,
+   "color": 6,
+   "order": 6,
+   "createdAt": 1794571763153
+  }
+ ]
+}

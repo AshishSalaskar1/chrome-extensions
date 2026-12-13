@@ -1,0 +1,553 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": false,
+    "errorCount": 2,
+    "warningCount": 7,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "gsap_non_transform_motion",
+        "severity": "error",
+        "message": "GSAP tween on \"#cursor\" uses motion that snaps to integer device pixels: left, top. Layout and text-reflow properties snap during browser layout; roundProps rounds the tween value. Slow motion or an ease-out tail then stutters under the seek-by-frame capture engine. Animate transforms (x/y/scale/opacity) instead.",
+        "selector": "#cursor",
+        "dataAttributes": {},
+        "sourceFile": "/home/ashish/code/github/chrome-extensions/bookmark-pro/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "replace left/top with the transform equivalent (x, y), e.g. tl.fromTo(\"#cursor\", { x: -1300 }, { x: 0, ...yourAnimation }). Transforms interpolate sub-pixel and stay smooth at any speed."
+      },
+      {
+        "code": "gsap_non_transform_motion",
+        "severity": "error",
+        "message": "GSAP tween on \"#ring\" uses motion that snaps to integer device pixels: left, top. Layout and text-reflow properties snap during browser layout; roundProps rounds the tween value. Slow motion or an ease-out tail then stutters under the seek-by-frame capture engine. Animate transforms (x/y/scale/opacity) instead.",
+        "selector": "#ring",
+        "dataAttributes": {},
+        "sourceFile": "/home/ashish/code/github/chrome-extensions/bookmark-pro/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "replace left/top with the transform equivalent (x, y), e.g. tl.fromTo(\"#ring\", { x: -1300 }, { x: 0, ...yourAnimation }). Transforms interpolate sub-pixel and stay smooth at any speed."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 7 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/ashish/code/github/chrome-extensions/bookmark-pro/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into separate .html files under compositions/ and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"hook\"> is a timeline element that contains nested <div id=\"h1\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#hook",
+        "dataAttributes": {},
+        "sourceFile": "/home/ashish/code/github/chrome-extensions/bookmark-pro/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"hook\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"win\"> is a timeline element that contains nested <div id=\"cam\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#win",
+        "dataAttributes": {},
+        "sourceFile": "/home/ashish/code/github/chrome-extensions/bookmark-pro/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"win\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"rA\"> is a timeline element that contains nested <h2>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#rA",
+        "dataAttributes": {},
+        "sourceFile": "/home/ashish/code/github/chrome-extensions/bookmark-pro/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"rA\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"rB\"> is a timeline element that contains nested <h2>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#rB",
+        "dataAttributes": {},
+        "sourceFile": "/home/ashish/code/github/chrome-extensions/bookmark-pro/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"rB\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"rC\"> is a timeline element that contains nested <h2>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#rC",
+        "dataAttributes": {},
+        "sourceFile": "/home/ashish/code/github/chrome-extensions/bookmark-pro/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"rC\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"end\"> is a timeline element that contains nested <img id=\"e-ico\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#end",
+        "dataAttributes": {},
+        "sourceFile": "/home/ashish/code/github/chrome-extensions/bookmark-pro/video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"end\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 4,
+    "findings": [
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 1.139,
+        "selector": "#h2 > span:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 140,
+          "top": 755.2,
+          "right": 1305.55,
+          "bottom": 987.2,
+          "width": 1165.55,
+          "height": 232
+        },
+        "containerSelector": "#h2",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 140,
+          "top": 500,
+          "right": 1305.55,
+          "bottom": 750,
+          "width": 1165.55,
+          "height": 250
+        },
+        "overflow": {
+          "bottom": 237.2
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 140,
+          "y": 755.2,
+          "width": 1165.55,
+          "height": 232
+        },
+        "firstSeen": 1.139,
+        "lastSeen": 1.139,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          1.139
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 5.694,
+        "selector": "#cam",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -2.95,
+          "top": -112.96,
+          "right": 2569.65,
+          "bottom": 1334.84,
+          "width": 2572.6,
+          "height": 1447.8
+        },
+        "containerSelector": "#win",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 470,
+          "top": 159,
+          "right": 1824,
+          "bottom": 921,
+          "width": 1354,
+          "height": 762
+        },
+        "overflow": {
+          "left": 472.95,
+          "right": 745.65,
+          "top": 271.96,
+          "bottom": 413.84
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -2.95,
+          "y": -112.96,
+          "width": 2572.6,
+          "height": 1447.8
+        },
+        "firstSeen": 5.694,
+        "lastSeen": 17.083,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          5.694,
+          10.25,
+          14.806,
+          17.083
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 5.694,
+        "selector": "#cam",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": -2.95,
+          "top": -112.96,
+          "right": 2569.65,
+          "bottom": 1334.84,
+          "width": 2572.6,
+          "height": 1447.8
+        },
+        "containerSelector": "#win",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 470,
+          "top": 159,
+          "right": 1824,
+          "bottom": 921,
+          "width": 1354,
+          "height": 762
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -2.95,
+          "y": -112.96,
+          "width": 2572.6,
+          "height": 1447.8
+        },
+        "firstSeen": 5.694,
+        "lastSeen": 5.694,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          5.694
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 5.694,
+        "selector": "#ring",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 1429.65,
+          "top": -48.36,
+          "right": 1498.05,
+          "bottom": 20.04,
+          "width": 68.4,
+          "height": 68.4
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "top": 48.36
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1429.65,
+          "y": -48.36,
+          "width": 68.4,
+          "height": 68.4
+        },
+        "firstSeen": 5.694,
+        "lastSeen": 5.694,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          5.694
+        ]
+      }
+    ],
+    "duration": 20.5,
+    "samples": [
+      1.139,
+      3.417,
+      5.694,
+      7.972,
+      10.25,
+      12.528,
+      14.806,
+      17.083,
+      19.361,
+      20.467
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 4,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      1.139,
+      5.694,
+      10.25,
+      14.806,
+      19.361
+    ],
+    "checked": 16,
+    "passed": 16
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 2,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "film_silent",
+        "severity": "warning",
+        "message": "This 21 s film has no sound source (no <audio>, no <video> with sound): add a music bed and sounds on the visible actions unless the person asked for silence; see references/sound.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 9 text elements stay under it for 0.5 s or more, the smallest \"Ctrl\" at 22 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Ctrl",
+        "selector": "div.keys > b:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 94.62,
+          "y": 603.5,
+          "width": 38.81,
+          "height": 26
+        },
+        "time": 3.5,
+        "times": [
+          3.5,
+          3.5,
+          3.5,
+          3.5,
+          7.875,
+          7.875,
+          7.875,
+          7.875,
+          12.375
+        ],
+        "fontPx": 22,
+        "floorPx": 28,
+        "seconds": 3.875,
+        "elements": [
+          {
+            "selector": "div.keys > b:nth-of-type(1)",
+            "text": "Ctrl",
+            "fontPx": 22,
+            "time": 3.5,
+            "seconds": 3.875
+          },
+          {
+            "selector": "div.keys > b:nth-of-type(2)",
+            "text": "Shift",
+            "fontPx": 22,
+            "time": 3.5,
+            "seconds": 3.875
+          },
+          {
+            "selector": "div.keys > b:nth-of-type(3)",
+            "text": "S",
+            "fontPx": 22,
+            "time": 3.5,
+            "seconds": 3.875
+          },
+          {
+            "selector": "div.legend > div:nth-of-type(1)",
+            "text": "Inbox",
+            "fontPx": 24,
+            "time": 7.875,
+            "seconds": 4.125
+          },
+          {
+            "selector": "div.legend > div:nth-of-type(2)",
+            "text": "To read",
+            "fontPx": 24,
+            "time": 7.875,
+            "seconds": 4.125
+          },
+          {
+            "selector": "div.legend > div:nth-of-type(3)",
+            "text": "Done",
+            "fontPx": 24,
+            "time": 7.875,
+            "seconds": 4.125
+          },
+          {
+            "selector": "#rA > p:nth-of-type(1)",
+            "text": "Folder, tags and status in one box. Subfolders included.",
+            "fontPx": 25,
+            "time": 3.5,
+            "seconds": 3.875
+          },
+          {
+            "selector": "#rB > p:nth-of-type(1)",
+            "text": "Grid, board or list. Every page has a status.",
+            "fontPx": 25,
+            "time": 7.875,
+            "seconds": 4.125
+          },
+          {
+            "selector": "#rC > p:nth-of-type(1)",
+            "text": "What is pending? What is overdue? Answers come from your own library, read-only, with your own model.",
+            "fontPx": 25,
+            "time": 12.375,
+            "seconds": 4.75
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 164
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "audio_none",
+        "severity": "info",
+        "message": "The film has no sound: no clip in it plays audio.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ]
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}
