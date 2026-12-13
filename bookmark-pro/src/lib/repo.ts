@@ -129,7 +129,7 @@ export const moveBookmarks = (ids: string[], folderId: string | null) =>
     for (const id of ids) {
       const cur = await db.bookmarks.get(id);
       if (!cur || cur.folderId === folderId) continue;
-      const status = cur.status === 'inbox' && folderId ? 'to-read' : cur.status;
+      const status = folderId ? (cur.status === 'inbox' ? 'to-read' : cur.status) : cur.status === 'to-read' ? 'inbox' : cur.status;
       await o.putBookmark({ ...cur, folderId, status, updatedAt: Date.now() });
     }
   });

@@ -7,6 +7,7 @@
   font: 14px/1.4 system-ui, -apple-system, 'Segoe UI', sans-serif;
   border-radius: 12px; border: 1px solid var(--line); overflow: hidden; outline: none;
 }
+body > #root > .bp-root { height: 100vh; max-height: none; border-radius: 0; border: 0; }
 .bp-root * { box-sizing: border-box; font-family: inherit; }
 .bp-root[data-theme='dark'] {
   --bg: #1d1c1a; --fg: #ecebe7; --muted: #a19d95; --line: #302f2c; --accent: #9aa8ff; --accent-ink: #10143a; --hover: #272624;

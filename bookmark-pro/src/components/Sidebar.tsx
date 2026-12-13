@@ -37,6 +37,7 @@ function Node({ node, depth, route, counts, expanded, toggle }: NodeProps) {
 
   async function onDrop(e: React.DragEvent) {
     e.preventDefault();
+    e.stopPropagation();
     setOver(false);
     const ids = e.dataTransfer.getData(DRAG_TYPE);
     const folderId = e.dataTransfer.getData('application/x-folder-id');
