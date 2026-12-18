@@ -45,7 +45,7 @@ export function AiSettings({ initial, onSaved, onCancel }: { initial: AiConfig |
           label="Provider"
           value={cfg.provider}
           options={(Object.keys(PROVIDERS) as Provider[]).map((p) => ({ value: p, label: PROVIDERS[p].label }))}
-          onChange={(p) => set({ provider: p })}
+          onChange={(p) => set({ provider: p, endpoint: PROVIDERS[p].endpointHint.startsWith('https://my-') ? '' : PROVIDERS[p].endpointHint, model: p === 'gemini' || p === 'anthropic' ? PROVIDERS[p].modelHint : cfg.model })}
         />
       </label>
       <label className="flex flex-col gap-1.5 text-sm font-medium">

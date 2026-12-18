@@ -1,4 +1,4 @@
-export type Provider = 'azure' | 'openai';
+export type Provider = 'azure' | 'openai' | 'gemini' | 'anthropic';
 
 export interface AiConfig {
   provider: Provider;
@@ -14,6 +14,20 @@ export const PROVIDERS: Record<Provider, { label: string; endpointHint: string; 
     endpointHint: 'https://my-resource.openai.azure.com',
     modelLabel: 'Deployment name',
     modelHint: 'gpt-5.4-mini',
+    keyRequired: true,
+  },
+  gemini: {
+    label: 'Google Gemini (Flash)',
+    endpointHint: 'https://generativelanguage.googleapis.com/v1beta/openai',
+    modelLabel: 'Model',
+    modelHint: 'gemini-2.5-flash',
+    keyRequired: true,
+  },
+  anthropic: {
+    label: 'Anthropic Claude (Haiku)',
+    endpointHint: 'https://api.anthropic.com/v1',
+    modelLabel: 'Model',
+    modelHint: 'claude-haiku-4-5',
     keyRequired: true,
   },
   openai: {

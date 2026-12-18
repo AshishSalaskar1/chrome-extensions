@@ -1,0 +1,12 @@
+[
+  {
+    "label": "gpt-5.4-mini (Azure)",
+    "cfg": { "provider": "azure", "endpoint": "https://my-resource.openai.azure.com", "model": "gpt-5.4-mini", "apiKey": "<key>" },
+    "price": { "input": 0.25, "output": 2.0 }
+  },
+  {
+    "label": "gemini-flash (Azure)",
+    "cfg": { "provider": "azure", "endpoint": "https://my-resource.openai.azure.com", "model": "<your gemini flash deployment>", "apiKey": "<key>" },
+    "price": { "input": 0.3, "output": 2.5 }
+  }
+]

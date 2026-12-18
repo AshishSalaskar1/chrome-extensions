@@ -16,9 +16,15 @@ export interface ToolDef {
   function: { name: string; description: string; parameters: Record<string, unknown> };
 }
 
+export interface Usage {
+  promptTokens: number;
+  completionTokens: number;
+}
+
 export interface Completion {
   content: string;
   toolCalls: ToolCall[];
+  usage?: Usage;
 }
 
 interface Delta {
@@ -27,7 +33,7 @@ interface Delta {
 }
 
 /** Yields the JSON payload of each `data:` line of a server-sent-events body. */
-export async function* parseSse(body: ReadableStream<Uint8Array>): AsyncGenerator<{ choices?: { delta?: Delta }[] }> {
+export async function* parseSse(body: ReadableStream<Uint8Array>): AsyncGenerator<{ choices?: { delta?: Delta }[]; usage?: { prompt_tokens?: number; completion_tokens?: number } | null }> {
   const reader = body.getReader();
   const decoder = new TextDecoder();
   let buf = '';
@@ -86,12 +92,23 @@ export async function streamChat(
   tools: ToolDef[] | undefined,
   onText: (delta: string) => void,
   signal?: AbortSignal,
+  opts: { includeUsage?: boolean } = {},
 ): Promise<Completion> {
-  const res = await post(cfg, { model: cfg.model, messages, ...(tools ? { tools } : {}), stream: true, max_completion_tokens: 2048 }, signal);
+  const body = {
+    model: cfg.model,
+    messages,
+    ...(tools ? { tools } : {}),
+    stream: true,
+    ...(opts.includeUsage ? { stream_options: { include_usage: true } } : {}),
+    max_completion_tokens: 2048,
+  };
+  const res = await post(cfg, body, signal);
   if (!res.body) throw new Error('The provider returned an empty response.');
   let content = '';
   const calls: ToolCall[] = [];
+  let usage: Usage | undefined;
   for await (const chunk of parseSse(res.body)) {
+    if (chunk.usage) usage = { promptTokens: chunk.usage.prompt_tokens ?? 0, completionTokens: chunk.usage.completion_tokens ?? 0 };
     const delta = chunk.choices?.[0]?.delta;
     if (!delta) continue;
     if (delta.content) {
@@ -105,7 +122,7 @@ export async function streamChat(
       if (t.function?.arguments) c.function.arguments += t.function.arguments;
     }
   }
-  return { content, toolCalls: calls.filter(Boolean) };
+  return { content, toolCalls: calls.filter(Boolean), usage };
 }
 
 /** Cheap connectivity check used by the settings form. */
