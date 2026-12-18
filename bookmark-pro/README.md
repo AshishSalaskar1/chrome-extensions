@@ -1,6 +1,45 @@
-# bookmark-pro
+<p align="center">
+  <img src="docs/hero.jpg" alt="Bookmark Pro: stop hoarding links, start finishing them" width="800">
+</p>
 
-Local-first bookmark manager Chrome (MV3) extension, built with [WXT](https://wxt.dev). See [idea.md](./idea.md) and [implementation.md](./implementation.md).
+<h1 align="center">Bookmark Pro</h1>
+
+<p align="center">
+  Local-first bookmark manager Chrome (MV3) extension that turns saved links into a reading workflow,<br>
+  with an AI assistant that answers questions about your library.<br>
+  Built with <a href="https://wxt.dev">WXT</a>, React, TypeScript and Dexie.
+</p>
+
+<p align="center">
+  <a href="./bookmark-pro-demo.mp4">Watch the 57s demo</a> ·
+  <a href="./idea.md">Idea</a> ·
+  <a href="./implementation.md">Implementation</a> ·
+  <a href="#assignment-llm-integration">Assignment: LLM integration</a>
+</p>
+
+## Features
+
+**Save from any tab.** `Ctrl+Shift+S` or the right-click menu. Add tags, set a status and pick a nested folder; undo with `Ctrl+Z`.
+
+<img src="docs/save.jpg" alt="Quick save popup confirming a bookmark filed under Dev / Rust" width="720">
+
+**Color-coded folders with custom emoji.** Eight spine colors and 300+ emoji make any folder easy to spot.
+
+<img src="docs/folders.jpg" alt="Folder sidebar with color spines and the emoji picker" width="720">
+
+**A reading workflow with three views.** Move links through Inbox, To read and Done, in Grid, Kanban Board or List view.
+
+<img src="docs/views.jpg" alt="Kanban board with a bookmark dragged from Inbox to Done" width="720">
+
+**Find fast, resurface on time.** Search from Chrome's address bar with `bk`, set reminders, snooze or mark done, with a 200-step undo and dark mode.
+
+<img src="docs/reminders.jpg" alt="Omnibox search and the reminders list" width="720">
+
+**Chat with your library.** A streaming assistant looks things up in your local database and answers with links to your saved bookmarks. It works with Azure AI Foundry, OpenAI-compatible endpoints (including local models such as Ollama) and Gemini or Claude presets.
+
+<img src="docs/ai.jpg" alt="AI chat answering which coding bookmarks the user has" width="720">
+
+<sub>Screenshots are frames from the demo video.</sub>
 
 ## Install locally
 
